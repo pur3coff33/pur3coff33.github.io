@@ -1,0 +1,18 @@
+{
+    "name": "Jon Ariel Maravilla",
+    "handle": "pur3coff33",
+    "role": "Full-stack developer",
+    "headline": "I build and run the systems a business can't afford to break.",
+    "lead": "Servers, payments, phone systems and booking, owned end to end, from architecture review to on-call. Four years with remote teams in the US, Australia and Denmark, the last three at FixTman on a 14-person cross-functional team.",
+    "facts": [
+        { "label": "Based in", "value": "Naga City, Philippines (UTC+8)" },
+        { "label": "Teams in", "value": "the US, Australia and Denmark" },
+        { "label": "At FixTman", "value": "14-person team, 3 years" },
+        { "label": "Role on the team", "value": "Architecture and code review, on-call" }
+    ],
+    "email": "jonarielm@gmail.com",
+    "github": "https://github.com/pur3coff33",
+    "linkedin": "https://linkedin.com/in/jonarielm",
+    "cv": "/docs/Maravilla_Jon_Ariel_CV.pdf",
+    "updated": "November 2026"
+}

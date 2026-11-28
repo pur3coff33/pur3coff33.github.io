@@ -1,195 +1,116 @@
 <script lang="ts">
+    import profile from './data/profile.json'
+    import activity from './data/activity.json'
+    import builds from './data/builds.json'
+    import work from './data/work.json'
+    import tools from './data/tools.json'
+    import type { Build, FeaturedBuild, Job } from './lib/types'
 
-  import techs from './data/tech-stack.json'
-  import projects from './data/projects.json'
-  import ProjectView from './components/project-view.svelte';
-  import Contact from './components/contact.svelte'
-  import DownloadIcon from './assets/icons/download-icon.svelte'
+    import SiteHeader from './components/site-header.svelte'
+    import Hero from './components/hero.svelte'
+    import Activity from './components/activity.svelte'
+    import FeaturedBuildView from './components/featured-build.svelte'
+    import BuildCard from './components/build-card.svelte'
+    import JobEntry from './components/job-entry.svelte'
+    import ToolsGrid from './components/tools-grid.svelte'
+    import SiteFooter from './components/site-footer.svelte'
 
-  const CV_LINK = '/docs/Maravilla_Jon_Ariel_N_SWE.pdf'
-
-  const viewCV = () => {
-    window.open(CV_LINK, '_blank');
-  }
-
+    const featured = builds.featured as FeaturedBuild
+    const others = builds.others as Build[]
+    const jobs = work.jobs as Job[]
 </script>
 
-<main>
+<SiteHeader name={profile.name} handle={profile.handle} cv={profile.cv} />
 
-  <section class="hero">
-    <h1>JON ARIEL MARAVILLA</h1>
-    <span>Full Stack Developer</span>
-    <p>
-      Remote full-stack developer based in the Philippines, helping businesses build reliable, user-friendly web applications.
-      I focus on scalable architecture, clean code, and continuous learning.
-    </p>
-    <div class="cta">
-      <button 
-        id="btn-download-cv" 
-        data-umami-event="download-cv" 
-        class="btn primary" 
-        onclick={viewCV}
-        >
-        <DownloadIcon />
-        DOWNLOAD CV
-      </button>
-    </div>
-  </section>
+<main class="wrap">
+    <Hero
+        role={profile.role}
+        headline={profile.headline}
+        lead={profile.lead}
+        facts={profile.facts}
+        email={profile.email}
+        github={profile.github}
+        linkedin={profile.linkedin}
+    />
 
-  <!-- Tech Section -->
-   <section>
-    <h2>Technologies I Use To Build Stuff</h2>
-    <div class="tech-stack">
-      {#each techs as tech}
-      <div >
-         <img src={`https://skillicons.dev/icons?i=${tech.icon}`} alt={`${tech.name} icon`} width="30" height="30">
-          {tech.name}
-      </div>      
-      {/each}
-    </div>
-   </section>
-
-   <!-- Projects Section -->
-  <section>
-    <h2>Projects</h2>
-    <div class="projects">
-      {#each projects as project}
-      <ProjectView 
-        title={project.title} 
-        subtitle={project.subtitle} 
-        dateStarted={project.dateStarted} 
-        dateEnded={project.dateEnded} 
-        description={project.description} 
-        tags={project.tags} 
-        links={project.links}
-        imageSources={project.imageSources} 
+    <section id="work">
+        <div class="section-head">
+            <h2>Work</h2>
+            <p>Client and employer work. The code is private, so here's what I built and what with.</p>
+        </div>
+        <Activity
+            months={activity.months}
+            from={activity.from}
+            to={activity.to}
+            caption={activity.caption}
+            gapLabel={activity.gapLabel}
         />
-      {/each}
-    </div>
-  </section>
+        {#each jobs as job}
+            <JobEntry {job} />
+        {/each}
+        <p class="earlier">
+            Before that:
+            {#each work.earlier as item, i}
+                {#if item.link}
+                    <a class="link" href={item.link} target="_blank" rel="noopener">{item.name}</a>,
+                {:else}
+                    <span class="name">{item.name}</span>,
+                {/if}
+                {item.what}{i < work.earlier.length - 2 ? ', ' : i === work.earlier.length - 2 ? ', and ' : '.'}
+            {/each}
+        </p>
+    </section>
 
-  <Contact 
-    email="jonarielm@gmail.com"
-    github="https://github.com/jonarielm"
-    linkedin="https://linkedin.com/in/jonarielm"
-   />
+    <section id="side-projects">
+        <div class="section-head">
+            <h2>Side projects</h2>
+            <p>Things I built for my family and friends, start to finish. All open source.</p>
+        </div>
+        <FeaturedBuildView build={featured} />
+        <div class="two">
+            {#each others as build}
+                <BuildCard {build} />
+            {/each}
+        </div>
+    </section>
 
- 
+    <section id="tools">
+        <div class="section-head">
+            <h2>Tools</h2>
+            <p>Sorted by how often I actually use them.</p>
+        </div>
+        <ToolsGrid groups={tools} />
+    </section>
 </main>
 
+<SiteFooter email={profile.email} cv={profile.cv} github={profile.github} updated={profile.updated} />
+
 <style>
-
-  main {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    padding: 1rem;
-    width: 100%;
-    max-width: 1270px;
-    margin: 0 auto;
-  
-  }
-
-  section {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-
-    /* dotted bg */
-    background-image: radial-gradient(circle 2px at 10px 10px, var(--color-pale-light) 20%, transparent 40%);
-    background-size: 20px 20px;
-
-    padding: 2rem;
-
-    &>h2 {
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      font-size: large;
-      margin-bottom: 1rem;
-      background-image: linear-gradient(135deg, var(--color-pale-light-25) 12.5%, transparent 0, transparent 50%, var(--color-pale-light-25) 0, var(--color-pale-light-25) 62.5%, transparent 0, transparent);
-      background-size: 5px 5px;
-    }
-  }
-
-  h1, h2 {
-    border-top: 1px solid var(--color-pale-light-25);
-    border-bottom: 1px solid var(--color-pale-light-25);
-  }
-
-  .hero {
-
-    &>h1 {
-    font-size: 2.5rem;
-    font-weight: 600;
-    color: var(--color-light);
-    }
-    &>span {
-      font-weight: 500;
-      font-size: 1.2rem;
-      color: var(--color-light);
-    }
-    &>p {
-      max-width: 800px;
-      margin: 0.7rem 0;
-    }
-  }
-
-  .cta {
-    display: flex;
-    gap: 1rem;
-    margin-top: 0.5rem;
-  }
-
-  .tech-stack {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
-    padding: 0 1rem;
-
-    &>div {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      padding: 0.5rem 1rem;
-      background-color: var(--color-pale-light-25);
-      color: var(--color-light);
-      border-radius: 0.5rem;
-      transition: all 0.3s ease;
-      border: 1px solid var(--color-light);      
-      font-size: medium;
-    }
-  }
-
-  .projects {
-    display: flex;
-    flex-direction: column;
-    padding: 0 1rem;
-    gap: 5rem;
-  }
-
-  @media only screen and (max-width: 640px) {
-    main {
-      padding: 1rem 0;
-    }
     section {
-      padding: 1rem;
+        margin-bottom: 120px;
+        scroll-margin-top: 24px;
+    }
+    .two {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 20px;
+    }
+    .earlier {
+        font-size: 14px;
+        color: var(--ink-2);
+        padding-top: 24px;
+        border-top: 1px solid var(--line);
+        & .name {
+            color: var(--ink);
+        }
     }
 
-    .hero {
-      &>h1 {
-        font-size: xx-large;
-      }
+    @media (max-width: 860px) {
+        .two {
+            grid-template-columns: minmax(0, 1fr);
+        }
+        section {
+            margin-bottom: 88px;
+        }
     }
-
-    .tech-stack {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-      gap: 1rem;
-      &>div {
-        font-size: small;
-      }
-    }
-  }
-
-
 </style>

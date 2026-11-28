@@ -9,7 +9,8 @@
         "build": "vite build",
         "preview": "vite preview",
         "check": "svelte-check --tsconfig ./tsconfig.app.json && tsc -p tsconfig.node.json",
-        "deploy": "gh-pages -d dist"
+        "deploy": "gh-pages -d dist",
+        "cv": "node scripts/build-cv.mjs"
     },
     "devDependencies": {
         "@sveltejs/vite-plugin-svelte": "^5.0.3",
@@ -19,6 +20,5 @@
         "svelte-check": "^4.1.6",
         "typescript": "~5.8.3",
         "vite": "^6.3.5"
-    },
-    "packageManager": "yarn@4.9.2"
+    }
 }

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Jon Ariel Maravilla · CV</title>
+<!--
+    Source for the CV PDF. Edit the text here, then run `npm run cv`
+    to write public/docs/Maravilla_Jon_Ariel_CV.pdf (US Letter, 1 page).
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+    @page { size: Letter; margin: 0.4in 0.6in 0.35in; }
+    * { box-sizing: border-box; }
+    html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body {
+        margin: 0;
+        font-family: 'Atkinson Hyperlegible', 'Segoe UI', system-ui, sans-serif;
+        font-size: 9.4pt;
+        line-height: 1.35;
+        color: #1a1a1a;
+    }
+    @media screen {
+        body { background: #e9e9e9; }
+        main { width: 8.5in; min-height: 11in; margin: 24px auto; padding: 0.5in 0.6in; background: #fff; box-shadow: 0 2px 12px #0002; }
+    }
+    a { color: inherit; text-decoration: none; }
+    p { margin: 0; }
+
+    header { margin-bottom: 11pt; }
+    h1 { font-size: 19pt; font-weight: 700; letter-spacing: -0.02em; margin: 0; }
+    .title { font-size: 10.5pt; color: #444; margin: 1pt 0 5pt; }
+    .contact { color: #555; }
+    .contact span + span::before { content: '·'; margin: 0 5pt; color: #aaa; }
+    .contact a { color: #1d5fbf; }
+
+    h2 {
+        font-size: 8pt;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: #777;
+        border-bottom: 0.6pt solid #ddd;
+        padding-bottom: 3pt;
+        margin: 9pt 0 5pt;
+        break-after: avoid;
+    }
+
+    .about { color: #333; }
+
+    .skills { display: grid; grid-template-columns: 0.8in 1fr; gap: 1.5pt 10pt; }
+    .skills dt { color: #777; }
+    .skills dd { margin: 0; }
+
+    .job { margin-bottom: 5.5pt; break-inside: avoid; }
+    .row { display: flex; justify-content: space-between; align-items: baseline; gap: 12pt; }
+    .row b { font-weight: 600; }
+    .row .co { color: #444; }
+    .row .when { color: #777; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .note { color: #777; font-size: 8.6pt; }
+    .stint { display: flex; justify-content: space-between; gap: 12pt; color: #333; }
+    .stint .co { color: #777; }
+    ul { margin: 2pt 0 0; padding-left: 12pt; }
+    li { margin-bottom: 0.5pt; }
+    li::marker { color: #aaa; }
+
+    .line { display: flex; justify-content: space-between; gap: 12pt; margin-bottom: 2.5pt; }
+    .line .d { color: #555; }
+    .line .when { color: #777; white-space: nowrap; }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+    <h1>Jon Ariel Maravilla</h1>
+    <p class="title">Full-Stack Engineer</p>
+    <p class="contact">
+        <span>Naga City, Philippines (UTC+8)</span>
+        <span><a href="mailto:jonarielm@gmail.com">jonarielm@gmail.com</a></span>
+        <span>+63 956 812 7208</span>
+    </p>
+    <p class="contact">
+        <span><a href="https://linkedin.com/in/jonarielm">linkedin.com/in/jonarielm</a></span>
+        <span><a href="https://github.com/pur3coff33">github.com/pur3coff33</a></span>
+        <span><a href="https://pur3cof.pages.dev">pur3cof.pages.dev</a></span>
+    </p>
+</header>
+
+<p class="about">
+    Full-stack engineer who owns production systems end to end: architecture, infrastructure, payments and on-call.
+    4 years with remote product teams in the US, Australia and Denmark, the last 3 at FixTman on a 14-person
+    cross-functional team, where I review architecture and code before it gets built.
+</p>
+
+<h2>Experience</h2>
+
+<div class="job">
+    <div class="row"><span><b>FixTman LLC</b> <span class="co">· Home services, Texas (remote)</span></span><span class="when">3 years</span></div>
+    <div class="stint"><span>Full-Stack Developer <span class="co">· part-time, then full-time from June 2026</span></span><span class="when">Dec 2025 – Present</span></div>
+    <div class="stint"><span>Back-End Developer</span><span class="when">Dec 2022 – Dec 2024</span></div>
+    <ul>
+        <li>Review architecture and code for a 14-person cross-functional team, and handle production incidents on call.</li>
+        <li>Co-built the company's server infrastructure from scratch, moving over a dozen apps to Docker with staging and live CI/CD.</li>
+        <li>Built payments with Stripe: client invoices, payment links, e-signatures and verified webhooks that reject fake events.</li>
+        <li>Main developer of the call center system: call routing, phone menus, private numbers, live dashboards and reports.</li>
+        <li>Led the rebuild of the AI service that drafts replies to sales leads, and proved it matched the old one before switching over.</li>
+        <li>Top contributor to the ERP back end; designed the booking system and pricing rules, ending manual price updates.</li>
+        <li>Led the admin dashboard (permissions, logging) and added real-time chat and notifications to the technician app.</li>
+    </ul>
+</div>
+
+<div class="job">
+    <div class="row"><span><b>Chirp</b> <span class="co">· AI sales assistant, Sydney (remote)</span></span><span class="when">Jan – May 2026, Jan – Apr 2025</span></div>
+    <div class="stint"><span>Full-Stack Engineer</span></div>
+    <ul>
+        <li>Tied for top contributor to the main web app (2025), across 8 services including AWS Lambda data collectors.</li>
+        <li>Second-largest contributor to the 2026 product rewrite: CRM webhooks and Gmail and HubSpot data sync.</li>
+        <li>Rebuilt how customers connect their tools, and fixed production issues in email sync and database connections.</li>
+        <li>Built the onboarding flow that cut drop-off, and CRM connections that fill in lead details automatically.</li>
+    </ul>
+</div>
+
+<div class="job">
+    <div class="row"><span><b>Theoria Medical</b> <span class="co">· Healthcare, Michigan (remote)</span></span><span class="when">Aug 2025 – Dec 2025</span></div>
+    <div class="stint"><span>Application Developer, billing and payments</span></div>
+    <ul>
+        <li>Led the billing data pipeline overhaul, cutting bad records by 99% and manual review by half.</li>
+        <li>Automated recurring reports, data syncs and fixes, removing about 95% of the team's manual work.</li>
+        <li>Built billing, insurance and patient-information exchanges with healthcare systems under HIPAA.</li>
+        <li>Worked with clinical staff, data engineers, QA and analysts to trace data issues across services.</li>
+    </ul>
+</div>
+
+<div class="job">
+    <div class="row"><span><b>Salbaek Technology Group</b> <span class="co">· Denmark (remote)</span></span><span class="when">Jul 2022 – Dec 2022</span></div>
+    <div class="stint"><span>IT Software Programmer</span></div>
+    <ul>
+        <li>Turned legacy software and specs into working apps through launch, including STEPv5, the internal ERP.</li>
+        <li>Ran IT for staff: support, weekly system and database backups, e-commerce fixes and database reports.</li>
+    </ul>
+</div>
+
+<h2>Skills</h2>
+<dl class="skills">
+    <dt>Practices</dt><dd>Architecture and code review, on-call incident response, CI/CD, testing, documentation</dd>
+    <dt>Languages</dt><dd>TypeScript, JavaScript, Python, SQL · Node.js, React, Next.js, Angular, NestJS</dd>
+    <dt>Data</dt><dd>PostgreSQL, MongoDB, MySQL, Redis, Supabase</dd>
+    <dt>DevOps</dt><dd>Docker, Jenkins, CI/CD pipelines, Linux servers, AWS, Cloudflare</dd>
+    <dt>Services</dt><dd>Twilio, Stripe, HubSpot, Salesforce, OpenAI</dd>
+</dl>
+
+<h2>Projects</h2>
+<div class="line"><span><b><a href="https://github.com/pur3coff33/kopit">kop.it</a></b> <span class="d">· A shared expense tracker my wife and I use; works offline.</span></span><span class="when">2026</span></div>
+<div class="line"><span><b><a href="https://github.com/pur3coff33/reelkit">reelkit</a></b> <span class="d">· Makes short promo videos for apps, edited in code.</span></span><span class="when">2026</span></div>
+<div class="line"><span><b><a href="https://yt-karaoke.jonarielm.workers.dev">Karaoke Party</a></b> <span class="d">· Party karaoke where guests add songs from their phones.</span></span><span class="when">2026</span></div>
+
+<h2>Education</h2>
+<div class="line"><span><b>BS Computer Science</b> <span class="d">· Ateneo de Naga University · thesis: <a href="https://github.com/pur3coff33/Pandemification">Pandemification</a></span></span><span class="when">2018 – 2022</span></div>
+
+</main>
+</body>
+</html>

@@ -9,15 +9,19 @@ My current professional portfolio showcasing my skills and projects built over t
 ### 📦 Getting started
 
 ```bash
-yarn install
-yarn dev
+npm install
+npm run dev
 ```
+
+### 📄 CV
+
+The CV's source is `cv/cv.html`. Edit it, then run `npm run cv` to write `public/docs/Maravilla_Jon_Ariel_CV.pdf` (needs Chrome or Edge installed).
 
 ### 🚀 Deployment
 
 ```bash
-yarn build
-yarn deploy
+npm run build
+npm run deploy
 ```
 
 ### 📝 License

@@ -2,22 +2,34 @@
 <html lang="en">
     <head>
         <meta charset="UTF-8" />
-        <link rel="icon" type="image/png" href="/logo.png" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="color-scheme" content="light dark" />
+        <meta name="theme-color" content="#f7f6f3" media="(prefers-color-scheme: light)" />
+        <meta name="theme-color" content="#121211" media="(prefers-color-scheme: dark)" />
+        <!-- PNGs first as a fallback; browsers that read SVG icons use the last one, which follows light/dark. -->
+        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" media="(prefers-color-scheme: light)" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-dark-32.png" media="(prefers-color-scheme: dark)" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        <title>Jon Ariel Maravilla · Full-stack developer</title>
         <meta
             name="description"
-            content="Dev Portfolio of Jon Ariel Maravilla, A fullstack developer based in the Philippines"
+            content="Jon Ariel Maravilla, a full-stack developer in the Philippines. Pricing, payments, call centers, CRM integrations and AI agents, plus a few side projects."
         />
-        <meta
-            property="og:title"
-            content="Jon Ariel Maravilla - Dev Portfolio"
-        />
+        <meta property="og:title" content="Jon Ariel Maravilla · Full-stack developer" />
         <meta
             property="og:description"
-            content="Dev Portfolio of Jon Ariel Maravilla, A fullstack developer based in the Philippines"
+            content="Pricing, payments, call centers, CRM integrations and AI agents, plus a few side projects."
         />
         <meta property="og:image" content="/images/site-preview.png" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Jon Ariel Maravilla - Dev Portfolio</title>
+
+        <!-- Apply a saved theme before first paint so the page never flashes the wrong one. -->
+        <script>
+            try {
+                const t = localStorage.getItem('theme')
+                if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t
+            } catch {}
+        </script>
     </head>
     <body>
         <div id="app"></div>
