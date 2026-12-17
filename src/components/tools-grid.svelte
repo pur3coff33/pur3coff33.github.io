@@ -17,27 +17,27 @@
     .tools {
         display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 32px;
+        gap: var(--space-6);
         & > div {
-            padding-top: 14px;
+            padding-top: var(--space-4);
             border-top: 1px solid var(--line);
         }
     }
     h3 {
-        margin: 0 0 8px;
-        font-size: 12.5px;
-        font-weight: 500;
-        color: var(--ink-3);
+        margin-bottom: var(--space-3);
+        font-size: var(--text-md);
+        font-weight: 600;
+        letter-spacing: 0;
     }
     li {
-        font-size: 15px;
+        color: var(--ink-2);
         line-height: 1.8;
     }
 
     @media (max-width: 860px) {
         .tools {
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 28px 24px;
+            gap: var(--space-6) var(--space-5);
         }
     }
 </style>

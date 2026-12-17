@@ -1,57 +1,57 @@
 @import url('./reset.css');
 
-/* Light is the base. Dark applies when the system asks for it (unless the
-   visitor picked light), or when the visitor picked dark. index.html sets
-   data-theme before first paint so there's no flash. */
+/* Each color is light-dark(light, dark). The page follows the system unless the
+   visitor picks a theme, which index.html stores and sets as data-theme. */
 :root {
-    --bg: #f7f6f3;
-    --surface: #ffffff;
-    --ink: #1a1a19;
-    --ink-2: #55534f;
-    --ink-3: #8d8a84;
-    --line: #e5e2dc;
-    --tint: #efede8;
-    --accent: #9d2f66;
-    --bar: #1a1a19;
-    --shadow: 0 12px 28px -18px rgb(0 0 0 / 0.45);
+    --bg: light-dark(#f7f6f3, #121211);
+    --surface: light-dark(#ffffff, #1a1a19);
+    --ink: light-dark(#1a1a19, #ecebe7);
+    --ink-2: light-dark(#55534f, #a8a59e);
+    --ink-3: light-dark(#6e6b65, #918e87);
+    --line: light-dark(#e5e2dc, #2b2a28);
+    --tint: light-dark(#efede8, #222120);
+    --accent: light-dark(#9d2f66, #e58bb8);
+    --shadow: 0 12px 28px -18px light-dark(rgb(0 0 0 / 0.45), rgb(0 0 0 / 0.9));
+    color-scheme: light dark;
+}
+:root[data-theme='light'] {
     color-scheme: light;
 }
-
-@media (prefers-color-scheme: dark) {
-    :root:not([data-theme='light']) {
-        --bg: #121211;
-        --surface: #1a1a19;
-        --ink: #ecebe7;
-        --ink-2: #a8a59e;
-        --ink-3: #7b7872;
-        --line: #2b2a28;
-        --tint: #222120;
-        --accent: #e58bb8;
-        --bar: #ecebe7;
-        --shadow: 0 12px 28px -18px rgb(0 0 0 / 0.9);
-        color-scheme: dark;
-    }
-}
-
 :root[data-theme='dark'] {
-    --bg: #121211;
-    --surface: #1a1a19;
-    --ink: #ecebe7;
-    --ink-2: #a8a59e;
-    --ink-3: #7b7872;
-    --line: #2b2a28;
-    --tint: #222120;
-    --accent: #e58bb8;
-    --bar: #ecebe7;
-    --shadow: 0 12px 28px -18px rgb(0 0 0 / 0.9);
     color-scheme: dark;
 }
 
 :root {
     --sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
     --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+    /* Type scale */
+    --text-xs: 0.8125rem; /* labels, dates, tech lists */
+    --text-sm: 0.875rem; /* secondary text, buttons */
+    --text-md: 1rem; /* body */
+    --text-lg: 1.125rem; /* hero lead */
+    --text-xl: 1.25rem; /* job and card titles */
+    --text-2xl: 1.5rem; /* featured title */
+    --text-3xl: 1.75rem; /* section titles */
+    --text-4xl: clamp(2.125rem, 1.6rem + 2.3vw, 3rem); /* page title */
+
+    /* Spacing scale */
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.5rem;
+    --space-6: 2rem;
+    --space-7: 3rem;
+    --space-section: clamp(4.5rem, 3rem + 5vw, 7rem);
+
+    --radius: 8px;
+    --radius-lg: 16px;
+
+    /* Left column of the work list */
+    --rail: 10rem;
+
     font-family: var(--sans);
-    font-size: 15.5px;
     line-height: 1.6;
     color: var(--ink);
     background-color: var(--bg);
@@ -69,6 +69,27 @@ body {
     background-color: var(--bg);
     line-height: 1.6;
     transition: background-color 0.2s, color 0.2s;
+}
+
+h1,
+h2,
+h3 {
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    font-weight: 650;
+    text-wrap: balance;
+}
+
+h2 {
+    font-size: var(--text-3xl);
+}
+
+h3 {
+    font-size: var(--text-xl);
+}
+
+p {
+    text-wrap: pretty;
 }
 
 a {
@@ -91,17 +112,31 @@ a {
     width: 100%;
     max-width: 1100px;
     margin: 0 auto;
-    padding: 0 32px;
+    padding: 0 var(--space-6);
+}
+
+/* Small grey text above a title or value */
+.label {
+    font-size: var(--text-xs);
+    line-height: 1.5;
+    color: var(--ink-3);
 }
 
 .tech {
-    font: 12.5px/1.5 var(--mono);
+    font: var(--text-xs) / 1.5 var(--mono);
     color: var(--ink-3);
+}
+
+/* A result or a reason worth pulling out of the paragraph */
+.callout {
+    border-left: 2px solid var(--accent);
+    padding-left: var(--space-4);
 }
 
 .link {
     text-decoration: underline;
-    text-decoration-color: var(--line);
+    text-decoration-color: var(--ink-3);
+    text-decoration-thickness: 1px;
     text-underline-offset: 3px;
     transition: color 0.15s, text-decoration-color 0.15s;
 }
@@ -110,15 +145,20 @@ a {
     text-decoration-color: var(--accent);
 }
 
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+}
+
 .btn {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
     font-weight: 500;
-    font-size: 14px;
+    font-size: var(--text-sm);
     line-height: 1.4;
-    padding: 8px 14px;
-    border-radius: 8px;
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius);
     border: 1px solid var(--line);
     background: var(--surface);
     color: var(--ink);
@@ -140,23 +180,17 @@ a {
 }
 
 .section-head {
-    margin-bottom: 26px;
-    max-width: 640px;
-    & h2 {
-        font-size: 26px;
-        letter-spacing: -0.015em;
-        margin: 0 0 6px;
-        font-weight: 650;
-    }
+    margin-bottom: var(--space-6);
+    max-width: 40rem;
     & p {
-        margin: 0;
+        margin-top: var(--space-2);
         color: var(--ink-2);
     }
 }
 
 @media (max-width: 640px) {
     .wrap {
-        padding: 0 20px;
+        padding: 0 var(--space-5);
     }
 }
 

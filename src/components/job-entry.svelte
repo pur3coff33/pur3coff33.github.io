@@ -5,12 +5,14 @@
 </script>
 
 <article class="job">
-    <div class="when">{job.years}</div>
+    <div class="tech">
+        {#each job.years.split('\n') as stint}<div>{stint}</div>{/each}
+    </div>
     <div class="body">
         <header>
             <h3>
                 {#if job.link}
-                    <a class="link" href={job.link} target="_blank" rel="noopener">{job.company}</a>
+                    <a class="link" href={job.link} target="_blank">{job.company}</a>
                 {:else}
                     {job.company}
                 {/if}
@@ -19,7 +21,7 @@
         </header>
 
         <p class="summary">{job.summary}</p>
-        {#if job.highlight}<p class="highlight">{job.highlight}</p>{/if}
+        {#if job.highlight}<p class="callout">{job.highlight}</p>{/if}
 
         {#if job.products.length}
             <ul class="products">
@@ -38,9 +40,7 @@
         {#if job.images.length}
             <div class="shots">
                 {#each job.images as image}
-                    <a href={image.src} target="_blank" rel="noopener" title="Open full size">
-                        <img src={image.src} alt={image.alt} loading="lazy" />
-                    </a>
+                    <img src={image.src} alt={image.alt} loading="lazy" />
                 {/each}
             </div>
         {/if}
@@ -50,96 +50,79 @@
 <style>
     .job {
         display: grid;
-        grid-template-columns: 160px minmax(0, 1fr);
-        gap: 0 32px;
-        padding: 32px 0;
+        grid-template-columns: var(--rail) minmax(0, 1fr);
+        align-items: baseline; /* dates sit on the company name's line */
+        gap: var(--space-2) var(--space-6);
+        padding: var(--space-6) 0;
         border-top: 1px solid var(--line);
     }
-    .when {
-        font: 13px/1.9 var(--mono);
-        color: var(--ink-3);
-        white-space: pre-line; /* one line per stint */
-    }
     .body {
-        max-width: 760px;
+        display: grid;
+        gap: var(--space-4);
     }
     header {
         display: flex;
         flex-wrap: wrap;
         align-items: baseline;
-        gap: 4px 12px;
-        margin-bottom: 8px;
-    }
-    h3 {
-        font-size: 18px;
-        font-weight: 600;
+        gap: 0 var(--space-3);
+        margin-bottom: calc(-1 * var(--space-2)); /* title stays close to its summary */
     }
     .role {
         color: var(--ink-2);
-        font-size: 14.5px;
+        font-size: var(--text-sm);
+    }
+    .summary,
+    .callout {
+        max-width: 44rem;
     }
     .summary {
         color: var(--ink-2);
-        margin-bottom: 14px;
-    }
-    .highlight {
-        border-left: 2px solid var(--accent);
-        padding: 1px 0 1px 14px;
-        margin-bottom: 18px;
     }
     .products {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 18px 32px;
-        margin: 22px 0 22px;
+        gap: var(--space-5) var(--space-6);
+        margin: var(--space-2) 0;
+        font-size: var(--text-sm);
         & li {
             display: flex;
             flex-direction: column;
-            gap: 1px;
-            font-size: 14px;
+            gap: var(--space-1);
         }
         & b {
+            font-size: var(--text-md);
             font-weight: 600;
-            font-size: 14.5px;
+            line-height: 1.4;
         }
         & span:not(.tech) {
             color: var(--ink-2);
         }
     }
     .shots {
-        display: flex;
-        gap: 10px;
-        margin-top: 4px;
-        overflow-x: auto;
-        & a {
-            flex: none;
-        }
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: var(--space-4);
         & img {
-            height: 110px;
-            width: auto;
-            max-width: none;
-            border-radius: 8px;
+            width: 100%;
+            aspect-ratio: 2 / 1;
+            object-fit: cover;
+            object-position: top;
+            border-radius: var(--radius);
             border: 1px solid var(--line);
-            transition: border-color 0.15s;
-        }
-        & a:hover img {
-            border-color: var(--ink-3);
         }
     }
 
     @media (max-width: 860px) {
         .job {
             grid-template-columns: minmax(0, 1fr);
-            padding: 26px 0;
         }
-        .when {
-            margin-bottom: 4px;
-        }
+    }
+    @media (max-width: 640px) {
         .products {
             grid-template-columns: minmax(0, 1fr);
         }
-        .shots img {
-            height: 96px;
+        .shots {
+            gap: var(--space-2);
         }
     }
 </style>

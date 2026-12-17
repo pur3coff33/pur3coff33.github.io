@@ -2,17 +2,17 @@
     "featured": {
         "title": "kop.it",
         "kind": "Web app for phones · 2026",
-        "why": "My wife and I had a hard time keeping track of our expenses. We needed one place where we could both log what we spend and see each other's, and it works the same way for a whole family.",
-        "description": "A shared expense tracker for households. Anyone in the family logs a purchase in a few seconds, even offline, and a small plant grows on the days you spend less.",
+        "why": "My wife and I had a hard time keeping track of our expenses. We needed one place to log what we each spend and see the other's. It works the same way for a whole family.",
+        "description": "A shared expense tracker for households. Anyone at home can log a purchase in a few seconds, even offline, and a small plant grows on the days you spend less.",
         "facts": [
             { "label": "Runs on", "value": "Cloudflare Workers, D1, Drizzle" },
             { "label": "Offline", "value": "Saves on the phone, syncs later" },
             { "label": "AI", "value": "A short note on each finished day" }
         ],
         "images": [
-            { "src": "/images/projects/kopit-add.webp", "alt": "Adding an expense on the keypad" },
-            { "src": "/images/projects/kopit-garden.webp", "alt": "The garden screen with the month's total and today's goals" },
-            { "src": "/images/projects/kopit-wrapped.webp", "alt": "A monthly recap card" }
+            { "src": "/images/projects/kopit-add.avif", "alt": "Adding an expense on the keypad" },
+            { "src": "/images/projects/kopit-garden.avif", "alt": "The garden screen with the month's total and today's goals" },
+            { "src": "/images/projects/kopit-wrapped.avif", "alt": "A monthly recap card" }
         ],
         "links": { "live": null, "source": "https://github.com/pur3coff33/kopit" }
     },
@@ -20,27 +20,27 @@
         {
             "title": "reelkit",
             "kind": "Command-line tool · 2026",
-            "why": "Video editing, done in code. Every cut, caption and beat is written down, so changing a video means changing a line and rendering again.",
-            "description": "Turns a script into a finished vertical promo video: screen recording, voice-over, music and captions, all rendered on my laptop. About thirty so far, including this one for FixTman.",
+            "why": "I wanted to edit video the way I edit code. Every cut, caption and beat is written down, so changing a video means changing a line and rendering again.",
+            "description": "Turns a script into a finished vertical promo video, with screen recording, voice-over, music and captions. It all renders on my laptop. I've made about thirty so far, including this one for FixTman.",
             "tech": ["Remotion", "Playwright", "Kokoro", "ffmpeg"],
             "media": {
                 "type": "video",
                 "src": "/images/projects/reelkit-fixtman.mp4",
-                "poster": "/images/projects/reelkit-fixtman-poster.jpg",
+                "poster": "/images/projects/reelkit-fixtman.avif",
                 "alt": "A FixTman promo reel made with reelkit"
             },
             "links": { "live": null, "source": "https://github.com/pur3coff33/reelkit" }
         },
         {
             "title": "Karaoke Party",
-            "kind": "Realtime web app · 2026",
-            "why": "Adding a song used to mean walking up to the laptop or asking whoever had it. Now everyone queues from their own phone, so even the introverts add songs freely.",
-            "description": "YouTube karaoke for parties. The TV plays the songs, and guests scan a QR code to queue from their phones. No accounts, and it runs on Cloudflare's free plan.",
+            "kind": "Real-time web app · 2026",
+            "why": "Adding a song used to mean walking up to the laptop or asking whoever had it. Now everyone queues from their own phone, so even the introverts add songs.",
+            "description": "YouTube karaoke for parties. The TV plays the songs, and guests scan a QR code to queue from their phones. Nobody needs an account, and it runs on Cloudflare's free plan.",
             "tech": ["Workers", "Durable Objects", "WebSockets"],
             "media": {
                 "type": "screens",
-                "wide": { "src": "/images/projects/karaoke-host.webp", "alt": "The host screen on a TV: the song playing with lyrics, a QR code to join, and the queue" },
-                "phone": { "src": "/images/projects/karaoke-guest.webp", "alt": "A guest's phone: who's singing, an Add a song box, and their place in the queue" }
+                "wide": { "src": "/images/projects/karaoke-host.avif", "alt": "The host screen on a TV: the song playing with lyrics, a QR code to join, and the queue" },
+                "phone": { "src": "/images/projects/karaoke-guest.avif", "alt": "A guest's phone: who's singing, an Add a song box, and their place in the queue" }
             },
             "links": { "live": "https://yt-karaoke.jonarielm.workers.dev", "source": "https://github.com/pur3coff33/yt-karaoke" }
         }

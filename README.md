@@ -17,6 +17,12 @@ npm run dev
 
 The CV's source is `cv/cv.html`. Edit it, then run `npm run cv` to write `public/docs/Maravilla_Jon_Ariel_CV.pdf` (needs Chrome or Edge installed).
 
+### 📏 Size
+
+Everything in `dist`, including the images, video and CV, should stay under 100 kB. `npm run build` prints the total and warns when it goes over. The build renders the page to plain HTML, so no JavaScript bundle ships; anything interactive needs a script in `index.html`, like the theme button.
+
+Full-size originals are in `media/`. The site uses small AVIF copies (and an AV1 video) in `public/images/projects/`.
+
 ### 🚀 Deployment
 
 ```bash

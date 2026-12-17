@@ -49,7 +49,7 @@
         {#each series as s}
             <i
                 class:gap={s.count === 0}
-                style:height={s.count ? `${(s.count / max) * 100}%` : null}
+                style={s.count ? `height:${Math.round((s.count / max) * 100)}%` : null}
                 title={s.count ? `${s.label}: ${s.count} commits` : `${s.label}: ${gapLabel}`}
             ></i>
         {/each}
@@ -64,14 +64,14 @@
 
 <style>
     figure {
-        margin: 0 0 48px;
+        margin-bottom: var(--space-7);
     }
     .head {
         display: flex;
-        gap: 8px;
+        gap: var(--space-2);
         align-items: baseline;
-        font-size: 14px;
-        margin-bottom: 12px;
+        font-size: var(--text-sm);
+        margin-bottom: var(--space-3);
         & b {
             font-weight: 600;
         }
@@ -87,7 +87,7 @@
     }
     .bars i {
         flex: 1;
-        background: var(--bar);
+        background: var(--ink);
         opacity: 0.75;
         border-radius: 1px;
         min-height: 2px;
@@ -105,14 +105,14 @@
     }
     .years {
         display: flex;
-        margin-top: 8px;
-        font: 11.5px var(--mono);
+        margin-top: var(--space-2);
+        font: var(--text-xs) / 1.5 var(--mono);
         color: var(--ink-3);
     }
     figcaption {
-        font-size: 13px;
+        font-size: var(--text-xs);
         color: var(--ink-3);
-        margin-top: 8px;
+        margin-top: var(--space-2);
     }
 
     @media (max-width: 860px) {

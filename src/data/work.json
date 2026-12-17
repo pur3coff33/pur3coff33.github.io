@@ -4,17 +4,17 @@
             "company": "FixTman",
             "role": "Full-stack developer",
             "years": "2025 – now\n2022 – 2024",
-            "summary": "A home-services company in Texas: furniture assembly, TV mounting, repairs. I've worked on almost all of it: the customer website, the technician app and the ERP behind them, the servers they run on, and lately the phone and AI systems around them. I'm the top contributor to its ERP back end and its call center.",
-            "highlight": "On a 14-person cross-functional team, I review architecture and code before it gets built, and I'm on call when production breaks.",
+            "summary": "A home-services company in Texas: furniture assembly, TV mounting, repairs. I've worked on almost all of its software: the customer website, the technician app, the ERP behind them, the servers they run on, and lately the phone and AI systems. I'm the top contributor to the ERP back end and the call center.",
+            "highlight": "I review architecture and code for a 14-person cross-functional team, and I'm on call when production breaks.",
             "products": [
                 {
                     "name": "Servers and deployments",
-                    "what": "Co-built the server setup from scratch: every app in Docker, with staging and live pipelines.",
+                    "what": "Co-built the server setup from scratch. Every app runs in Docker, with staging and live pipelines.",
                     "tech": "Docker · Jenkins · Linux"
                 },
                 {
                     "name": "Payments",
-                    "what": "Stripe invoices, payment links, e-signatures and verified webhooks.",
+                    "what": "Built Stripe invoices, payment links, e-signatures and webhooks that reject fake events.",
                     "tech": "Stripe · NestJS · MongoDB"
                 },
                 {
@@ -24,17 +24,17 @@
                 },
                 {
                     "name": "Call center",
-                    "what": "Main developer: Twilio routing, phone menus, masked numbers, call logs and reports.",
+                    "what": "Main developer of the call routing, phone menus, masked numbers, call logs and reports.",
                     "tech": "Twilio · Postgres · Redis · BullMQ"
                 },
                 {
                     "name": "ERP and technician app",
-                    "what": "Roles, logging, pricing rules, chat and notifications.",
+                    "what": "Led the admin dashboard, including roles and logging, and added chat and notifications for technicians.",
                     "tech": "NestJS · Angular · MongoDB"
                 },
                 {
                     "name": "Booking and pricing",
-                    "what": "The booking system and its pricing rules, so staff stopped updating prices by hand.",
+                    "what": "Designed the booking system and its pricing rules, so staff stopped updating prices by hand.",
                     "tech": "NestJS · MongoDB"
                 }
             ],
@@ -42,15 +42,15 @@
             "link": "https://fixtman.com",
             "images": [
                 {
-                    "src": "/images/projects/fixtman-web.jpg",
+                    "src": "/images/projects/fixtman-web.avif",
                     "alt": "FixTman website"
                 },
                 {
-                    "src": "/images/projects/fixtman-tech.png",
+                    "src": "/images/projects/fixtman-tech.avif",
                     "alt": "FixTman technician app"
                 },
                 {
-                    "src": "/images/projects/fixtman-admin.png",
+                    "src": "/images/projects/fixtman-admin.avif",
                     "alt": "FixTman admin dashboard"
                 }
             ]
@@ -59,8 +59,8 @@
             "company": "Chirp",
             "role": "Full-stack developer",
             "years": "2026\n2025",
-            "summary": "An AI sales assistant from Sydney. I built the HubSpot, Salesforce and calendar connectors and the onboarding flow, then the newer app's integrations (Composio, MCP tools) and parts of the voice-first rewrite.",
-            "highlight": null,
+            "summary": "An AI sales assistant from Sydney. I built the HubSpot, Salesforce and calendar connectors and the onboarding flow. Later I built the newer app's integrations (Composio, MCP tools) and parts of its voice-first rewrite.",
+            "highlight": "Tied for top contributor to the main web app in 2025, and second-largest contributor to the 2026 rewrite.",
             "products": [],
             "tech": "Next.js · Remix · Angular · NestJS · Supabase · AWS Lambda · Trigger.dev",
             "link": "https://trychirp.com",
@@ -70,8 +70,8 @@
             "company": "Theoria Medical",
             "role": "Application developer, billing and payments",
             "years": "2025",
-            "summary": "Billing and payments for a US healthcare provider. I hardened the pipeline that pulls billing data from outside systems, built and parsed HL7 messages under HIPAA rules, and automated most of the team's recurring ops work.",
-            "highlight": "Invalid records down 99%, and manual review cut in half.",
+            "summary": "Billing and payments for a US healthcare provider. I overhauled the pipeline that pulls billing data from outside systems, built and parsed HL7 messages under HIPAA rules, and automated most of the team's recurring ops work.",
+            "highlight": "Cut invalid records by 99% and manual review by half.",
             "products": [],
             "tech": "Node · MongoDB · React · Python · Apps Script",
             "link": "https://theoriamedical.com",
@@ -81,7 +81,7 @@
             "company": "SalBaek Technologies",
             "role": "Full-stack developer, IT",
             "years": "2022",
-            "summary": "A tech company in Denmark. I built STEPv5, its internal ERP, with file access in the browser so staff stopped needing remote server logins, plus an events site in WordPress.",
+            "summary": "A tech company in Denmark. I built STEPv5, its internal ERP. Staff could open files in the browser, so they stopped needing remote server logins. I also built an events site in WordPress.",
             "highlight": null,
             "products": [],
             "tech": "Node · Angular · WebSockets · WordPress",
