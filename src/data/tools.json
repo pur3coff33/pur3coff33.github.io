@@ -1,6 +1,0 @@
-[
-    { "group": "Most days", "items": ["TypeScript", "Node", "React", "Next.js", "Postgres", "Docker"] },
-    { "group": "Often", "items": ["NestJS", "Angular", "MongoDB", "Redis", "Cloudflare Workers", "Supabase", "Twilio"] },
-    { "group": "Sometimes", "items": ["Svelte (this site)", "Python", "FastAPI", "AWS", "Jenkins", "Godot"] },
-    { "group": "AI work", "items": ["Mastra", "Vercel AI SDK", "OpenAI", "pgvector"] }
-]

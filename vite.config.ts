@@ -3,10 +3,11 @@ import { minify } from 'html-minifier-terser'
 import { svelte } from '@sveltejs/vite-plugin-svelte'
 import { readdir, readFile, stat } from 'node:fs/promises'
 import { join } from 'node:path'
+import { WORK_START, WORK_END } from './src/lib/naga-time'
 
 // The page has no client-side state, so the build renders it to plain HTML with its CSS
-// inlined and ships no JavaScript bundle. `npm run dev` still mounts it normally.
-// The theme button is the one interactive part; its script is inline in index.html.
+// inlined and drops the Svelte bundle. `npm run dev` still mounts it normally.
+// What moves on the page lives in src/effects.ts, which index.html loads on its own.
 function prerender(): Plugin {
     // One short class per component instead of Svelte's longer default hash
     const ids = new Map<string, number>()
@@ -83,8 +84,46 @@ function inlineConstants(css: string): string {
         })
 }
 
-// Everything in dist, media and CV included, should stay under 100 kB.
-function sizeBudget(limit = 100_000): Plugin {
+// The theme script in index.html runs before anything loads, so it can't import the
+// working hours. This writes them in, so naga-time.ts stays the only place they're set.
+function nagaHours(): Plugin {
+    return {
+        name: 'naga-hours',
+        transformIndexHtml: {
+            order: 'pre',
+            handler: (html) => html.replaceAll('__WORK_START__', String(WORK_START)).replaceAll('__WORK_END__', String(WORK_END)),
+        },
+    }
+}
+
+// Shader source marked /* glsl */ keeps its comments and spacing in the repo and loses them in the build.
+function minifyGlsl(): Plugin {
+    return {
+        name: 'minify-glsl',
+        apply: 'build',
+        transform(code, id) {
+            if (!id.endsWith('.ts') || !code.includes('/* glsl */')) return
+            return code.replace(/\/\* glsl \*\/\s*`([^`]*)`/g, (_, source: string) => {
+                const tighten = (chunk: string) => chunk.replace(/\s+/g, ' ').replace(/\s*([{}()[\];,=+\-*/<>])\s*/g, '$1').trim()
+                // Preprocessor lines (#ifdef, #define…) must stay on lines of their own
+                const parts: string[] = []
+                let chunk = ''
+                for (const line of source.replace(/\/\/[^\n]*/g, '').split('\n')) {
+                    if (line.trim().startsWith('#')) {
+                        if (chunk.trim()) parts.push(tighten(chunk))
+                        parts.push(line.trim())
+                        chunk = ''
+                    } else chunk += ` ${line}`
+                }
+                if (chunk.trim()) parts.push(tighten(chunk))
+                return `\`${parts.join('\n')}\``
+            })
+        },
+    }
+}
+
+// Everything in dist, media and CV included, should stay under 115 kB.
+function sizeBudget(limit = 115_000): Plugin {
     return {
         name: 'size-budget',
         apply: 'build',
@@ -103,5 +142,5 @@ function sizeBudget(limit = 100_000): Plugin {
 
 // https://vite.dev/config/
 export default defineConfig({
-    plugins: [svelte(), prerender(), sizeBudget()],
+    plugins: [svelte(), nagaHours(), minifyGlsl(), prerender(), sizeBudget()],
 })

@@ -1,0 +1,131 @@
+[
+    {
+        "id": "kopit",
+        "name": "kop.it",
+        "place": "at home",
+        "kind": "Expense tracker for the family, 2026",
+        "story": "My wife and I could never keep track of what we each spent. Now anyone at home logs a purchase in a few seconds, even offline, and a little plant grows on the days we spend less. Each finished day gets a short note from AI.",
+        "icon": "plant",
+        "colors": [
+            "#6cc07a",
+            "#2f8a46"
+        ],
+        "shots": [
+            {
+                "src": "/images/projects/kopit-add.avif",
+                "alt": "Adding an expense on the keypad",
+                "phone": true
+            },
+            {
+                "src": "/images/projects/kopit-garden.avif",
+                "alt": "The garden screen with the month's total and today's goals",
+                "phone": true
+            },
+            {
+                "src": "/images/projects/kopit-wrapped.avif",
+                "alt": "A monthly recap card",
+                "phone": true
+            }
+        ],
+        "links": [
+            {
+                "label": "Code on GitHub",
+                "href": "https://github.com/pur3coff33/kopit"
+            }
+        ]
+    },
+    {
+        "id": "reelkit",
+        "name": "reelkit",
+        "place": "for work",
+        "kind": "Video tool, 2026",
+        "story": "Editing promo videos by hand took a whole afternoon. I wanted to edit video the way I edit code, so every cut, caption and beat is a line in a file. It adds the screen recording, voice-over, music and captions, all on my laptop. About thirty reels so far.",
+        "icon": "film",
+        "colors": [
+            "#3a3a40",
+            "#111114"
+        ],
+        "shots": [
+            {
+                "src": "/images/projects/reelkit-fixtman.avif",
+                "alt": "A frame from a FixTman promo reel made with reelkit",
+                "phone": true
+            }
+        ],
+        "links": [
+            {
+                "label": "Code on GitHub",
+                "href": "https://github.com/pur3coff33/reelkit"
+            }
+        ]
+    },
+    {
+        "id": "karaoke",
+        "name": "Karaoke Party",
+        "place": "with friends",
+        "kind": "Party app, 2026",
+        "story": "Adding a song used to mean walking up to the laptop. Now the TV plays the songs and guests scan a QR code to queue from their own phones, so even the shy ones sing. Nobody needs an account.",
+        "icon": "mic",
+        "colors": [
+            "#ff8fb8",
+            "#c2407a"
+        ],
+        "shots": [
+            {
+                "src": "/images/projects/karaoke-host.avif",
+                "alt": "The TV screen: the song with lyrics, a QR code to join, and the queue",
+                "phone": false
+            },
+            {
+                "src": "/images/projects/karaoke-guest.avif",
+                "alt": "A guest's phone with an Add a song box and their place in the queue",
+                "phone": true
+            }
+        ],
+        "links": [
+            {
+                "label": "Try it",
+                "href": "https://yt-karaoke.jonarielm.workers.dev"
+            },
+            {
+                "label": "Code on GitHub",
+                "href": "https://github.com/pur3coff33/yt-karaoke"
+            }
+        ]
+    },
+    {
+        "id": "fixtman",
+        "name": "FixTman",
+        "place": "day job",
+        "kind": "Full-stack developer since 2022",
+        "story": "A home-services company in Texas. I work on most of its software: the website, the technician app, booking and pricing, payments, the phone system, and the servers it all runs on. The code is private, so the CV has the details.",
+        "icon": "wrench",
+        "colors": [
+            "#ffb347",
+            "#f07b1d"
+        ],
+        "shots": [
+            {
+                "src": "/images/projects/fixtman-tv.avif",
+                "alt": "A FixTman service page for TV mounting, with a ZIP code box to start booking",
+                "phone": false
+            },
+            {
+                "src": "/images/projects/fixtman-home.avif",
+                "alt": "The FixTman home page: a living room with tappable service spots, and a ZIP code and service search",
+                "phone": false
+            },
+            {
+                "src": "/images/projects/fixtman-phone.avif",
+                "alt": "The FixTman home page on a phone",
+                "phone": true
+            }
+        ],
+        "links": [
+            {
+                "label": "fixtman.com",
+                "href": "https://fixtman.com"
+            }
+        ]
+    }
+]

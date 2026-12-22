@@ -1,51 +1,36 @@
-export interface Image {
+export interface Shot {
     src: string
     alt: string
+    /** Tall phone screenshot, shown narrower than a desktop one */
+    phone: boolean
 }
 
-export interface Links {
-    live: string | null
-    source: string | null
+export interface Link {
+    label: string
+    href: string
 }
 
-export interface FeaturedBuild {
-    title: string
-    kind: string
-    why: string
-    description: string
-    facts: { label: string; value: string }[]
-    images: Image[]
-    links: Links
-}
+export type IconName = 'plant' | 'film' | 'mic' | 'wrench'
 
-export type BuildMedia =
-    | { type: 'video'; src: string; poster: string; alt: string }
-    | { type: 'screens'; wide: Image; phone: Image }
-
-export interface Build {
-    title: string
-    kind: string
-    why: string
-    description: string
-    tech: string[]
-    media: BuildMedia
-    links: Links
-}
-
-export interface Product {
+export interface Project {
+    id: string
     name: string
-    what: string
-    tech: string
+    /** Small tag next to the name, like "at home" */
+    place: string
+    kind: string
+    story: string
+    icon: IconName
+    /** The two colours of the icon and of the card's backdrop */
+    colors: [string, string]
+    shots: Shot[]
+    links: Link[]
 }
 
 export interface Job {
     company: string
+    where: string
     role: string
     years: string
-    summary: string
-    highlight: string | null
-    products: Product[]
-    tech: string | null
+    line: string
     link: string | null
-    images: Image[]
 }

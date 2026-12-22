@@ -1,104 +1,34 @@
-{
-    "jobs": [
-        {
-            "company": "FixTman",
-            "role": "Full-stack developer",
-            "years": "2025 – now\n2022 – 2024",
-            "summary": "A home-services company in Texas: furniture assembly, TV mounting, repairs. I've worked on almost all of its software: the customer website, the technician app, the ERP behind them, the servers they run on, and lately the phone and AI systems. I'm the top contributor to the ERP back end and the call center.",
-            "highlight": "I review architecture and code for a 14-person cross-functional team, and I'm on call when production breaks.",
-            "products": [
-                {
-                    "name": "Servers and deployments",
-                    "what": "Co-built the server setup from scratch. Every app runs in Docker, with staging and live pipelines.",
-                    "tech": "Docker · Jenkins · Linux"
-                },
-                {
-                    "name": "Payments",
-                    "what": "Built Stripe invoices, payment links, e-signatures and webhooks that reject fake events.",
-                    "tech": "Stripe · NestJS · MongoDB"
-                },
-                {
-                    "name": "Sales replies and follow-ups",
-                    "what": "Led the rebuild of the AI that drafts replies to leads, plus the inbox where reps review them.",
-                    "tech": "Mastra · Hono · pgvector · OpenAI"
-                },
-                {
-                    "name": "Call center",
-                    "what": "Main developer of the call routing, phone menus, masked numbers, call logs and reports.",
-                    "tech": "Twilio · Postgres · Redis · BullMQ"
-                },
-                {
-                    "name": "ERP and technician app",
-                    "what": "Led the admin dashboard, including roles and logging, and added chat and notifications for technicians.",
-                    "tech": "NestJS · Angular · MongoDB"
-                },
-                {
-                    "name": "Booking and pricing",
-                    "what": "Designed the booking system and its pricing rules, so staff stopped updating prices by hand.",
-                    "tech": "NestJS · MongoDB"
-                }
-            ],
-            "tech": null,
-            "link": "https://fixtman.com",
-            "images": [
-                {
-                    "src": "/images/projects/fixtman-web.avif",
-                    "alt": "FixTman website"
-                },
-                {
-                    "src": "/images/projects/fixtman-tech.avif",
-                    "alt": "FixTman technician app"
-                },
-                {
-                    "src": "/images/projects/fixtman-admin.avif",
-                    "alt": "FixTman admin dashboard"
-                }
-            ]
-        },
-        {
-            "company": "Chirp",
-            "role": "Full-stack developer",
-            "years": "2026\n2025",
-            "summary": "An AI sales assistant from Sydney. I built the HubSpot, Salesforce and calendar connectors and the onboarding flow. Later I built the newer app's integrations (Composio, MCP tools) and parts of its voice-first rewrite.",
-            "highlight": "Tied for top contributor to the main web app in 2025, and second-largest contributor to the 2026 rewrite.",
-            "products": [],
-            "tech": "Next.js · Remix · Angular · NestJS · Supabase · AWS Lambda · Trigger.dev",
-            "link": "https://trychirp.com",
-            "images": []
-        },
-        {
-            "company": "Theoria Medical",
-            "role": "Application developer, billing and payments",
-            "years": "2025",
-            "summary": "Billing and payments for a US healthcare provider. I overhauled the pipeline that pulls billing data from outside systems, built and parsed HL7 messages under HIPAA rules, and automated most of the team's recurring ops work.",
-            "highlight": "Cut invalid records by 99% and manual review by half.",
-            "products": [],
-            "tech": "Node · MongoDB · React · Python · Apps Script",
-            "link": "https://theoriamedical.com",
-            "images": []
-        },
-        {
-            "company": "SalBaek Technologies",
-            "role": "Full-stack developer, IT",
-            "years": "2022",
-            "summary": "A tech company in Denmark. I built STEPv5, its internal ERP. Staff could open files in the browser, so they stopped needing remote server logins. I also built an events site in WordPress.",
-            "highlight": null,
-            "products": [],
-            "tech": "Node · Angular · WebSockets · WordPress",
-            "link": null,
-            "images": []
-        }
-    ],
-    "earlier": [
-        {
-            "name": "Pandemification",
-            "what": "a gamified intro-to-programming course (my thesis)",
-            "link": "https://github.com/pur3coff33/Pandemification"
-        },
-        {
-            "name": "Plague Invasion",
-            "what": "a small Godot game",
-            "link": null
-        }
-    ]
-}
+[
+    {
+        "company": "FixTman",
+        "where": "Texas, US",
+        "role": "Full-stack developer",
+        "years": "2022 – now",
+        "line": "Home services. I work on booking, pricing, payments, the phone system and the servers behind them, and I review code for a team of 14.",
+        "link": "https://fixtman.com"
+    },
+    {
+        "company": "Chirp",
+        "where": "Sydney, Australia",
+        "role": "Full-stack developer",
+        "years": "2025 – 2026",
+        "line": "An AI sales assistant. I built its HubSpot, Salesforce and calendar connectors, the onboarding, and parts of a voice-first rewrite.",
+        "link": "https://trychirp.com"
+    },
+    {
+        "company": "Theoria Medical",
+        "where": "United States",
+        "role": "Application developer",
+        "years": "2025",
+        "line": "Billing and payments for a healthcare provider. I rebuilt the pipeline that pulls billing data in, and invalid records dropped by 99%.",
+        "link": "https://theoriamedical.com"
+    },
+    {
+        "company": "SalBaek Technologies",
+        "where": "Denmark",
+        "role": "Full-stack developer",
+        "years": "2022",
+        "line": "I built the company's internal ERP, so staff could open their files in the browser instead of logging in to a server.",
+        "link": null
+    }
+]

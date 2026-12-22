@@ -4,52 +4,76 @@
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <meta name="color-scheme" content="light dark" />
-        <meta name="theme-color" content="#f7f6f3" media="(prefers-color-scheme: light)" />
-        <meta name="theme-color" content="#121211" media="(prefers-color-scheme: dark)" />
+        <meta name="theme-color" content="#fbf9fc" media="(prefers-color-scheme: light)" />
+        <meta name="theme-color" content="#110d17" media="(prefers-color-scheme: dark)" />
+        <!-- The signature font for the name in the menu bar (about 6 kB) -->
+        <link rel="preload" href="/fonts/great-vibes-name.woff2" as="font" type="font/woff2" crossorigin />
         <!-- PNG first as a fallback; browsers that read SVG icons use that one, which follows light/dark. -->
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-        <title>Jon Ariel Maravilla · Full-stack developer</title>
+        <title>Jon Ariel Maravilla, developer in Naga City</title>
         <meta
             name="description"
-            content="Jon Ariel Maravilla is a full-stack developer in the Philippines who builds and runs servers, payments, phone systems and booking for remote teams."
+            content="I'm Jon, a full-stack developer in Naga City, Philippines. I make small tools that make the day a little easier, for my family and for the people I work with."
         />
-        <meta property="og:title" content="Jon Ariel Maravilla · Full-stack developer" />
+        <meta property="og:title" content="Jon Ariel Maravilla, developer in Naga City" />
         <meta
             property="og:description"
-            content="Full-stack developer in the Philippines. I build and run servers, payments, phone systems and booking for remote teams."
+            content="I make small tools that make the day a little easier, for my family and for the people I work with."
         />
         <meta property="og:image" content="https://pur3cof.pages.dev/images/site-preview.png" />
         <meta name="twitter:card" content="summary_large_image" />
 
-        <!-- Apply a saved theme before first paint so the page never flashes the wrong one. -->
+        <!-- Pick the theme before first paint so the page never flashes the wrong one.
+             A saved choice wins. Otherwise the page is dark while it's night in Naga City,
+             when Jon works. The build fills in the hours from WORK_START/WORK_END in src/lib/naga-time.ts. -->
         <script>
             const root = document.documentElement
-            try {
-                const saved = localStorage.getItem('theme')
-                if (saved === 'light' || saved === 'dark') root.dataset.theme = saved
-            } catch {}
+            const nagaIsNight = () => {
+                const hour = +new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Manila', hour: 'numeric', hourCycle: 'h23' }).format(new Date())
+                return hour >= __WORK_START__ || hour < __WORK_END__
+            }
+            const applyTheme = () => {
+                let saved = null
+                try {
+                    saved = localStorage.getItem('theme')
+                } catch {}
+                if (saved === 'light' || saved === 'dark') {
+                    root.dataset.theme = saved
+                    delete root.dataset.auto
+                } else {
+                    root.dataset.theme = nagaIsNight() ? 'dark' : 'light'
+                    root.dataset.auto = ''
+                }
+            }
+            applyTheme()
+            // effects.ts calls this when the hour turns over
+            window.applyTheme = applyTheme
 
-            // Theme button: system, then light, then dark
+            // Theme button: follows Naga City, then light, then dark
             addEventListener('click', (event) => {
                 const button = event.target.closest('.theme')
                 if (!button) return
-                const next = { light: 'dark', dark: '' }[root.dataset.theme] ?? 'light'
-                if (next) root.dataset.theme = next
-                else delete root.dataset.theme
+                const now = 'auto' in root.dataset ? 'auto' : root.dataset.theme
+                const next = { auto: 'light', light: 'dark', dark: 'auto' }[now]
                 try {
-                    if (next) localStorage.setItem('theme', next)
-                    else localStorage.removeItem('theme')
+                    if (next === 'auto') localStorage.removeItem('theme')
+                    else localStorage.setItem('theme', next)
                 } catch {}
-                button.title = `Theme: ${next || 'matches your device'}`
-                button.setAttribute('aria-label', `${button.title}. Click to change.`)
+                applyTheme()
+                const label = { auto: 'follows the time in Naga City', light: 'light', dark: 'dark' }[next]
+                button.title = `Theme: ${label}`
+                button.setAttribute('aria-label', `Theme: ${label}. Click to change.`)
             })
         </script>
     </head>
     <body>
         <div id="app"></div>
         <script type="module" src="/src/main.ts"></script>
+        <!-- The page is prerendered, so this is the only script that ships: the hover effects,
+             the mug, the Naga City clock and the project sheets. -->
+        <script type="module" src="/src/effects.ts"></script>
 
         <!-- TRACKING SCRIPT -->
         <script

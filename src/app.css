@@ -1,17 +1,61 @@
 @import url('./reset.css');
 
-/* Each color is light-dark(light, dark). The page follows the system unless the
-   visitor picks a theme, which index.html stores and sets as data-theme. */
+/* The name in the menu bar. Only the letters of "Jon Maravilla" are in the file. */
+@font-face {
+    font-family: 'Great Vibes';
+    src: url('/fonts/great-vibes-name.woff2') format('woff2');
+    font-display: swap;
+}
+
+/* Each color is light-dark(light, dark). Unless the visitor picks a theme, index.html
+   sets data-theme from the time in Naga City (dark while Jon works).
+   The palette is ube and mango: five base colours, and everything else is mixed from them. */
 :root {
-    --bg: light-dark(#f7f6f3, #121211);
-    --surface: light-dark(#ffffff, #1a1a19);
-    --ink: light-dark(#1a1a19, #ecebe7);
-    --ink-2: light-dark(#55534f, #a8a59e);
-    --ink-3: light-dark(#6e6b65, #918e87);
-    --line: light-dark(#e5e2dc, #2b2a28);
-    --tint: light-dark(#efede8, #222120);
-    --accent: light-dark(#9d2f66, #e58bb8);
-    --shadow: 0 12px 28px -18px light-dark(rgb(0 0 0 / 0.45), rgb(0 0 0 / 0.9));
+    --paper: #fbf9fc;
+    --night: #110d17;
+    --tint: #6b4a99;
+    --accent-l: #a86400;
+    --accent-d: #f7b844;
+    --on-accent-l: #fff;
+    --on-accent-d: #241703;
+}
+
+:root {
+    --bg: light-dark(var(--paper), var(--night));
+    --ink: light-dark(color-mix(in oklab, var(--night) 92%, var(--tint)), color-mix(in oklab, var(--paper) 94%, var(--tint)));
+    --ink-2: light-dark(color-mix(in oklab, var(--night) 68%, var(--paper)), color-mix(in oklab, var(--paper) 72%, var(--night)));
+    --ink-3: light-dark(color-mix(in oklab, var(--night) 50%, var(--paper)), color-mix(in oklab, var(--paper) 50%, var(--night)));
+    --line: light-dark(rgb(30 20 20 / 0.09), rgb(255 255 255 / 0.09));
+    --hover: light-dark(rgb(30 20 20 / 0.035), rgb(255 255 255 / 0.035));
+    --accent: light-dark(var(--accent-l), var(--accent-d));
+    --on-accent: light-dark(var(--on-accent-l), var(--on-accent-d));
+    --ok: light-dark(#2f8a52, #6fd49a);
+    /* What's in the mug (an ube latte), also the Email button's fill and the cup rings */
+    --drink: #6b4a99;
+    --drink-deep: #3d2760;
+    --foam: #c9b0e6;
+    --glow-2: var(--tint);
+    --stage: light-dark(color-mix(in oklab, var(--tint) 10%, var(--paper)), color-mix(in oklab, var(--tint) 12%, var(--night)));
+    --nav-bg: color-mix(in srgb, var(--bg) 72%, transparent);
+    --portrait-1: light-dark(color-mix(in oklab, var(--tint) 18%, var(--paper)), color-mix(in oklab, var(--tint) 40%, var(--night)));
+    --portrait-2: light-dark(color-mix(in oklab, var(--tint) 42%, var(--paper)), var(--night));
+
+    /* Over the swirl in the hero */
+    --hero-ink: light-dark(color-mix(in oklab, var(--night) 88%, var(--tint)), color-mix(in oklab, var(--paper) 96%, var(--tint)));
+    --hero-ink-2: color-mix(in srgb, var(--hero-ink) 78%, transparent);
+    --hero-line: color-mix(in srgb, var(--hero-ink) 26%, transparent);
+    --hero-chip: light-dark(rgb(255 255 255 / 0.45), rgb(0 0 0 / 0.28));
+    --hero-shade: color-mix(in srgb, var(--bg) 60%, transparent);
+    /* The canvas's fallback when there's no WebGL */
+    --swirl-1: color-mix(in oklab, var(--tint) 55%, var(--bg));
+    --swirl-2: var(--bg);
+    --swirl-3: var(--tint);
+
+    --glass-top: light-dark(rgb(255 255 255 / 0.7), rgb(255 255 255 / 0.07));
+    --glass-bottom: light-dark(rgb(255 255 255 / 0.4), rgb(255 255 255 / 0.025));
+    --glass-edge: light-dark(rgb(40 20 10 / 0.08), rgb(255 255 255 / 0.1));
+    --glass-shine: light-dark(rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.1));
+    --glass-shadow: light-dark(rgb(60 40 30 / 0.16), rgb(0 0 0 / 0.5));
     color-scheme: light dark;
 }
 :root[data-theme='light'] {
@@ -22,20 +66,18 @@
 }
 
 :root {
-    --sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI Variable Text', 'Segoe UI', system-ui, Roboto, sans-serif;
+    --display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI Variable Display', 'Segoe UI', system-ui, Roboto, sans-serif;
+    --mono: ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, Consolas, monospace;
 
-    /* Type scale */
-    --text-xs: 0.8125rem; /* labels, dates, tech lists */
-    --text-sm: 0.875rem; /* secondary text, buttons */
-    --text-md: 1rem; /* body */
-    --text-lg: 1.125rem; /* hero lead */
-    --text-xl: 1.25rem; /* job and card titles */
-    --text-2xl: 1.5rem; /* featured title */
-    --text-3xl: 1.75rem; /* section titles */
-    --text-4xl: clamp(2.125rem, 1.6rem + 2.3vw, 3rem); /* page title */
+    --text-xs: 0.8125rem;
+    --text-sm: 0.9375rem;
+    --text-md: 1.0625rem;
+    --text-lg: clamp(1.125rem, 1rem + 0.4vw, 1.3125rem);
+    --text-xl: clamp(1.3125rem, 1.1rem + 0.7vw, 1.625rem);
+    --text-2xl: clamp(2rem, 1.5rem + 1.8vw, 2.75rem);
+    --text-hero: clamp(3.25rem, 1.8rem + 6.4vw, 7.5rem);
 
-    /* Spacing scale */
     --space-1: 0.25rem;
     --space-2: 0.5rem;
     --space-3: 0.75rem;
@@ -43,16 +85,17 @@
     --space-5: 1.5rem;
     --space-6: 2rem;
     --space-7: 3rem;
-    --space-section: clamp(4.5rem, 3rem + 5vw, 7rem);
+    --space-8: 5rem;
 
-    --radius: 8px;
-    --radius-lg: 16px;
+    --radius: 14px;
+    --radius-lg: 28px;
 
-    /* Left column of the work list */
-    --rail: 10rem;
+    /* Springy ease used for things that pop open */
+    --spring: cubic-bezier(0.25, 1.35, 0.4, 1);
 
     font-family: var(--sans);
-    line-height: 1.6;
+    font-size: var(--text-md);
+    line-height: 1.55;
     color: var(--ink);
     background-color: var(--bg);
     font-synthesis: none;
@@ -65,27 +108,27 @@ html {
     scroll-behavior: smooth;
 }
 
-body {
-    background-color: var(--bg);
-    line-height: 1.6;
-    transition: background-color 0.2s, color 0.2s;
+/* Only the root paints the background, so the glows (z-index -1) show through the body */
+:root {
+    transition:
+        background-color 0.8s,
+        color 0.8s;
+}
+
+/* Clip the glows that spill past the sides. On body this would pass up to the window
+   and phones would still zoom out to fit them, so it goes on the app wrapper. */
+#app {
+    overflow-x: clip;
 }
 
 h1,
 h2,
 h3 {
-    line-height: 1.25;
-    letter-spacing: -0.015em;
-    font-weight: 650;
+    font-family: var(--display);
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    font-weight: 600;
     text-wrap: balance;
-}
-
-h2 {
-    font-size: var(--text-3xl);
-}
-
-h3 {
-    font-size: var(--text-xl);
 }
 
 p {
@@ -97,6 +140,15 @@ a {
     text-decoration: none;
 }
 
+button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+}
+
 ::selection {
     background: var(--accent);
     color: var(--bg);
@@ -105,97 +157,161 @@ a {
 :focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 3px;
-    border-radius: 4px;
+    border-radius: 6px;
 }
 
 .wrap {
     width: 100%;
-    max-width: 1100px;
+    max-width: 1120px;
     margin: 0 auto;
-    padding: 0 var(--space-6);
+    padding-inline: var(--space-6);
 }
 
-/* Small grey text above a title or value */
+/* Each numbered part of the page */
+.section {
+    padding-top: var(--space-8);
+    scroll-margin-top: var(--space-6);
+}
+.section h2 {
+    font-size: var(--text-2xl);
+}
 .label {
-    font-size: var(--text-xs);
-    line-height: 1.5;
-    color: var(--ink-3);
-}
-
-.tech {
-    font: var(--text-xs) / 1.5 var(--mono);
-    color: var(--ink-3);
-}
-
-/* A result or a reason worth pulling out of the paragraph */
-.callout {
-    border-left: 2px solid var(--accent);
-    padding-left: var(--space-4);
-}
-
-.link {
-    text-decoration: underline;
-    text-decoration-color: var(--ink-3);
-    text-decoration-thickness: 1px;
-    text-underline-offset: 3px;
-    transition: color 0.15s, text-decoration-color 0.15s;
-}
-.link:hover {
-    color: var(--accent);
-    text-decoration-color: var(--accent);
-}
-
-.actions {
     display: flex;
-    flex-wrap: wrap;
+    align-items: center;
     gap: var(--space-2);
+    margin-bottom: var(--space-4);
+    font-family: var(--mono);
+    font-size: var(--text-xs);
+    color: var(--ink-3);
+    &::before {
+        content: '';
+        width: 28px;
+        height: 1px;
+        background: var(--accent);
+    }
+    span {
+        color: var(--accent);
+    }
+}
+
+/* Glass. effects.ts sets --gx/--gy to where the pointer is, so the surface lights
+   up there and a thin accent edge follows the cursor. Most glass sits on the flat
+   page, where a blur would show nothing and still cost GPU time while scrolling, so
+   only .frost (glass over something busy, like the swirl) blurs what's behind it. */
+.glass {
+    position: relative;
+    isolation: isolate;
+    background: linear-gradient(140deg, var(--glass-top), var(--glass-bottom));
+    border: 1px solid var(--glass-edge);
+    box-shadow:
+        inset 0 1px 0 var(--glass-shine),
+        0 12px 32px -14px var(--glass-shadow);
+    &::before,
+    &::after {
+        content: '';
+        position: absolute;
+        inset: -1px;
+        border-radius: inherit;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.3s;
+    }
+    /* The accent edge. It sits above the content (it's masked down to a thin ring, so it
+       covers nothing), which is why glass must not use overflow: hidden: that would clip
+       the ring, since the clip lands just inside the border. Clip inner layers instead. */
+    &::before {
+        z-index: 2;
+        /* A whole number, so the ring is the same width on every side (1.5px drew 2px on the left and 1px on the right) */
+        padding: 2px;
+        background: radial-gradient(140px circle at var(--gx, 50%) var(--gy, 50%), var(--accent), transparent 70%);
+        mask:
+            linear-gradient(#000 0 0) content-box,
+            linear-gradient(#000 0 0);
+        mask-composite: exclude;
+    }
+    /* The shine */
+    &::after {
+        background: radial-gradient(260px circle at var(--gx, 50%) var(--gy, 50%), light-dark(rgb(255 255 255 / 0.5), rgb(255 255 255 / 0.07)), transparent 60%);
+        z-index: -1;
+    }
+    &.lit::before,
+    &.lit::after {
+        opacity: 1;
+    }
+}
+.frost {
+    backdrop-filter: blur(16px) saturate(170%);
+    -webkit-backdrop-filter: blur(16px) saturate(170%);
+}
+
+/* Soft blurred colour blobs that sit behind glass */
+.glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+    z-index: -1;
 }
 
 .btn {
+    position: relative;
+    overflow: hidden;
     display: inline-flex;
     align-items: center;
-    font-weight: 500;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: 46px;
+    padding: 0 var(--space-5);
+    border-radius: 99px;
     font-size: var(--text-sm);
-    line-height: 1.4;
-    padding: var(--space-2) var(--space-4);
-    border-radius: var(--radius);
-    border: 1px solid var(--line);
-    background: var(--surface);
-    color: var(--ink);
-    cursor: pointer;
+    font-weight: 600;
     white-space: nowrap;
-    transition: border-color 0.15s, opacity 0.15s;
-    &:hover {
-        border-color: var(--ink-3);
+}
+
+/* A cup ring left by a click on empty space (effects.ts) */
+.ring {
+    position: absolute;
+    z-index: -1;
+    width: 90px;
+    height: 90px;
+    pointer-events: none;
+    stroke: var(--foam);
+    stroke-opacity: 0.55;
+    animation: ring 4s ease-out forwards;
+}
+@keyframes ring {
+    0% {
+        opacity: 0;
+        transform: scale(0.7) rotate(var(--turn));
+    }
+    12% {
+        opacity: 1;
+        transform: scale(1) rotate(var(--turn));
+    }
+    70% {
+        opacity: 0.8;
+    }
+    100% {
+        opacity: 0;
+        transform: scale(1) rotate(var(--turn));
     }
 }
 
-.btn.primary {
-    background: var(--ink);
-    color: var(--bg);
-    border-color: var(--ink);
-    &:hover {
-        opacity: 0.88;
-    }
-}
-
-.section-head {
-    margin-bottom: var(--space-6);
-    max-width: 40rem;
-    & p {
-        margin-top: var(--space-2);
-        color: var(--ink-2);
-    }
-}
 
 @media (max-width: 640px) {
     .wrap {
-        padding: 0 var(--space-5);
+        padding-inline: var(--space-5);
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    * {
+    html {
+        scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
         transition: none !important;
     }
 }

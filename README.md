@@ -19,9 +19,9 @@ The CV's source is `cv/cv.html`. Edit it, then run `npm run cv` to write `public
 
 ### 📏 Size
 
-Everything in `dist`, including the images, video and CV, should stay under 100 kB. `npm run build` prints the total and warns when it goes over. The build renders the page to plain HTML, so no JavaScript bundle ships; anything interactive needs a script in `index.html`, like the theme button.
+Everything in `dist`, including the images and CV, should stay under 115 kB. `npm run build` prints the total and warns when it goes over. The build renders the page to plain HTML. The only JavaScript that ships is `src/effects.ts` (the live ube-latte swirl behind the name, the mug, the Naga City clock and the hover effects), plus the theme script inline in `index.html`.
 
-Full-size originals are in `media/`. The site uses small AVIF copies (and an AV1 video) in `public/images/projects/`.
+Full-size originals are in `media/`. The site uses small AVIF copies in `public/images/projects/`.
 
 ### 🚀 Deployment
 
