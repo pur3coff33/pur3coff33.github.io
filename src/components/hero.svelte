@@ -8,7 +8,7 @@
     <canvas data-latte aria-hidden="true"></canvas>
     <div class="wrap inner">
         <h1>{name}</h1>
-        <p class="lead">{role} I make <strong>{tagline}</strong></p>
+        <p class="lead">{role} I build <strong>{tagline}</strong></p>
         <div class="actions">
             <a class="btn primary" href="#made" data-magnet>
                 See what I made

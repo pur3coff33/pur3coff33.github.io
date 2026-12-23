@@ -3,32 +3,32 @@
         "company": "FixTman",
         "where": "Texas, US",
         "role": "Full-stack developer",
-        "years": "2022 – now",
-        "line": "Home services. I work on booking, pricing, payments, the phone system and the servers behind them, and I review code for a team of 14.",
+        "years": "2022 – 2024, 2025 – now",
+        "line": "Software for a home-services company. I build booking, pricing, payments and the phone system, help run the servers, and review code for a team of 14.",
         "link": "https://fixtman.com"
     },
     {
         "company": "Chirp",
         "where": "Sydney, Australia",
         "role": "Full-stack developer",
-        "years": "2025 – 2026",
-        "line": "An AI sales assistant. I built its HubSpot, Salesforce and calendar connectors, the onboarding, and parts of a voice-first rewrite.",
+        "years": "2025, 2026",
+        "line": "An AI sales assistant. I built the onboarding, the HubSpot, Salesforce and calendar connections, and parts of a voice-first rewrite.",
         "link": "https://trychirp.com"
     },
     {
         "company": "Theoria Medical",
-        "where": "United States",
+        "where": "Michigan, US",
         "role": "Application developer",
         "years": "2025",
-        "line": "Billing and payments for a healthcare provider. I rebuilt the pipeline that pulls billing data in, and invalid records dropped by 99%.",
+        "line": "Billing and payments for a healthcare provider. I rebuilt the pipeline that brings in billing data, so far fewer bad records get through.",
         "link": "https://theoriamedical.com"
     },
     {
-        "company": "SalBaek Technologies",
+        "company": "Salbaek Technology Group",
         "where": "Denmark",
-        "role": "Full-stack developer",
+        "role": "IT software programmer",
         "years": "2022",
-        "line": "I built the company's internal ERP, so staff could open their files in the browser instead of logging in to a server.",
+        "line": "I built the company's internal ERP, which let staff open their files in the browser instead of logging in to a server.",
         "link": null
     }
 ]

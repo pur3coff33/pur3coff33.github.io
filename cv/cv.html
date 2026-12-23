@@ -29,7 +29,7 @@
     a { color: inherit; text-decoration: none; }
     p { margin: 0; }
 
-    header { margin-bottom: 11pt; }
+    header { margin-bottom: 9pt; }
     h1 { font-size: 19pt; font-weight: 700; letter-spacing: -0.02em; margin: 0; }
     .title { font-size: 10.5pt; color: #444; margin: 1pt 0 5pt; }
     .contact { color: #555; }
@@ -44,13 +44,13 @@
         color: #777;
         border-bottom: 0.6pt solid #ddd;
         padding-bottom: 3pt;
-        margin: 9pt 0 5pt;
+        margin: 7.5pt 0 4.5pt;
         break-after: avoid;
     }
 
     .about { color: #333; }
 
-    .skills { display: grid; grid-template-columns: 0.8in 1fr; gap: 1.5pt 10pt; }
+    .skills { margin: 0; display: grid; grid-template-columns: 0.8in 1fr; gap: 1.5pt 10pt; }
     .skills dt { color: #777; }
     .skills dd { margin: 0; }
 
@@ -61,7 +61,8 @@
     .row .when { color: #777; white-space: nowrap; font-variant-numeric: tabular-nums; }
     .note { color: #777; font-size: 8.6pt; }
     .stint { display: flex; justify-content: space-between; gap: 12pt; color: #333; }
-    .stint .co { color: #777; }
+    .stint .co, .stint .when { color: #777; }
+    .stint .when { white-space: nowrap; font-variant-numeric: tabular-nums; }
     ul { margin: 2pt 0 0; padding-left: 12pt; }
     li { margin-bottom: 0.5pt; }
     li::marker { color: #aaa; }
@@ -90,9 +91,9 @@
 </header>
 
 <p class="about">
-    Full-stack engineer who owns production systems end to end: architecture, infrastructure, payments and on-call.
-    4 years with remote product teams in the US, Australia and Denmark, the last 3 at FixTman on a 14-person
-    cross-functional team, where I review architecture and code before it gets built.
+    Full-stack engineer with 4 years on remote product teams in the US, Australia and Denmark, including 3 years at
+    FixTman across two stints. I build and run production systems, from architecture and payments to servers and
+    on-call, and I review architecture and code for a 14-person cross-functional team.
 </p>
 
 <h2>Experience</h2>
@@ -102,13 +103,13 @@
     <div class="stint"><span>Full-Stack Developer <span class="co">· part-time, then full-time from June 2026</span></span><span class="when">Dec 2025 – Present</span></div>
     <div class="stint"><span>Back-End Developer</span><span class="when">Dec 2022 – Dec 2024</span></div>
     <ul>
-        <li>Review architecture and code for a 14-person cross-functional team, and handle production incidents on call.</li>
-        <li>Co-built the company's server infrastructure from scratch, moving over a dozen apps to Docker with staging and live CI/CD.</li>
-        <li>Built payments with Stripe: client invoices, payment links, e-signatures and verified webhooks that reject fake events.</li>
         <li>Main developer of the call center system: call routing, phone menus, private numbers, live dashboards and reports.</li>
-        <li>Led the rebuild of the AI service that drafts replies to sales leads, and proved it matched the old one before switching over.</li>
-        <li>Top contributor to the ERP back end; designed the booking system and pricing rules, ending manual price updates.</li>
+        <li>Built payments with Stripe: client invoices, payment links, e-signatures, and verified webhooks that reject fake events.</li>
+        <li>Co-built the server infrastructure from scratch and moved over a dozen apps to Docker, with staging and live CI/CD.</li>
+        <li>Designed the booking system and pricing rules in the ERP back end, which ended manual price updates.</li>
+        <li>Led the rebuild of the AI service that drafts replies to sales leads, and proved it matched the old one before the switch.</li>
         <li>Led the admin dashboard (permissions, logging) and added real-time chat and notifications to the technician app.</li>
+        <li>Review architecture and code for the team before work is built, and handle production incidents on call.</li>
     </ul>
 </div>
 
@@ -116,10 +117,10 @@
     <div class="row"><span><b>Chirp</b> <span class="co">· AI sales assistant, Sydney (remote)</span></span><span class="when">Jan – May 2026, Jan – Apr 2025</span></div>
     <div class="stint"><span>Full-Stack Engineer</span></div>
     <ul>
-        <li>Tied for top contributor to the main web app (2025), across 8 services including AWS Lambda data collectors.</li>
-        <li>Second-largest contributor to the 2026 product rewrite: CRM webhooks and Gmail and HubSpot data sync.</li>
+        <li>Developed the main web app across 8 services, including AWS Lambda data collectors (2025).</li>
+        <li>Built CRM webhooks and Gmail and HubSpot data sync for the 2026 product rewrite.</li>
         <li>Rebuilt how customers connect their tools, and fixed production issues in email sync and database connections.</li>
-        <li>Built the onboarding flow that cut drop-off, and CRM connections that fill in lead details automatically.</li>
+        <li>Built an onboarding flow that reduced drop-off, and CRM connections that fill in lead details automatically.</li>
     </ul>
 </div>
 
@@ -127,10 +128,10 @@
     <div class="row"><span><b>Theoria Medical</b> <span class="co">· Healthcare, Michigan (remote)</span></span><span class="when">Aug 2025 – Dec 2025</span></div>
     <div class="stint"><span>Application Developer, billing and payments</span></div>
     <ul>
-        <li>Led the billing data pipeline overhaul, cutting bad records by 99% and manual review by half.</li>
+        <li>Led the overhaul of the billing data pipeline, cutting bad records by 99% and manual review by half.</li>
         <li>Automated recurring reports, data syncs and fixes, removing about 95% of the team's manual work.</li>
         <li>Built billing, insurance and patient-information exchanges with healthcare systems under HIPAA.</li>
-        <li>Worked with clinical staff, data engineers, QA and analysts to trace data issues across services.</li>
+        <li>Traced data issues across services with clinical staff, data engineers, QA and analysts.</li>
     </ul>
 </div>
 
@@ -138,18 +139,20 @@
     <div class="row"><span><b>Salbaek Technology Group</b> <span class="co">· Denmark (remote)</span></span><span class="when">Jul 2022 – Dec 2022</span></div>
     <div class="stint"><span>IT Software Programmer</span></div>
     <ul>
-        <li>Turned legacy software and specs into working apps through launch, including STEPv5, the internal ERP.</li>
-        <li>Ran IT for staff: support, weekly system and database backups, e-commerce fixes and database reports.</li>
+        <li>Turned legacy software and specs into working apps and saw them through launch, including STEPv5, the internal ERP.</li>
+        <li>Ran IT support, weekly system and database backups, e-commerce fixes and database reports.</li>
     </ul>
 </div>
 
 <h2>Skills</h2>
 <dl class="skills">
-    <dt>Practices</dt><dd>Architecture and code review, on-call incident response, CI/CD, testing, documentation</dd>
-    <dt>Languages</dt><dd>TypeScript, JavaScript, Python, SQL · Node.js, React, Next.js, Angular, NestJS</dd>
+    <dt>Languages</dt><dd>TypeScript, JavaScript, Python, SQL</dd>
+    <dt>Frameworks</dt><dd>Node.js, NestJS, React, Next.js, Angular, Svelte</dd>
     <dt>Data</dt><dd>PostgreSQL, MongoDB, MySQL, Redis, Supabase</dd>
+    <dt>AI</dt><dd>OpenAI, Mastra, Vercel AI SDK</dd>
     <dt>DevOps</dt><dd>Docker, Jenkins, CI/CD pipelines, Linux servers, AWS, Cloudflare</dd>
-    <dt>Services</dt><dd>Twilio, Stripe, HubSpot, Salesforce, OpenAI</dd>
+    <dt>Services</dt><dd>Twilio, Stripe, HubSpot, Salesforce</dd>
+    <dt>Practices</dt><dd>Architecture and code review, on-call incident response, testing, documentation</dd>
 </dl>
 
 <h2>Projects</h2>

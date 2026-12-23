@@ -78,7 +78,6 @@
         font-family: var(--mono);
         font-size: var(--text-xs);
         color: var(--accent);
-        white-space: nowrap;
     }
     h3 {
         font-size: var(--text-lg);
