@@ -6,8 +6,7 @@
 </script>
 
 <section class="wrap section" id="work">
-    <p class="label"><span>03</span> / where I've worked</p>
-    <h2>Where I've worked</h2>
+    <h2><span class="num" aria-hidden="true">03</span>Where I've worked</h2>
     <ol>
         {#each jobs as job}
             <li>

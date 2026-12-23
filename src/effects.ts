@@ -3,7 +3,6 @@
 // except for the cup rings.
 
 import { nagaNow, type NagaNow } from './lib/naga-time'
-import { drinkY } from './lib/mug'
 import { startLatte, type Theme } from './lib/latte'
 
 declare global {
@@ -43,6 +42,10 @@ if (canvas && latte) {
             // movementX/Y is how far this move went, so entering the hero doesn't count as a jump
             latte.point((event.clientX - r.left) / r.width, 1 - (event.clientY - r.top) / r.height, Math.hypot(event.movementX, event.movementY))
         })
+        canvas.parentElement!.addEventListener('pointerdown', (event) => {
+            const r = canvas.getBoundingClientRect()
+            latte.ripple((event.clientX - r.left) / r.width, 1 - (event.clientY - r.top) / r.height)
+        })
     }
 }
 
@@ -53,16 +56,31 @@ const frost = () => nav?.classList.toggle('scrolled', scrollY > 24)
 frost()
 addEventListener('scroll', frost, { passive: true })
 
+// Marks the section in the middle of the screen in both menus
+const spy = new IntersectionObserver(
+    (entries) => {
+        for (const { target, isIntersecting } of entries) {
+            for (const link of document.querySelectorAll(`nav a[href="#${target.id}"]`)) {
+                if (isIntersecting) link.setAttribute('aria-current', 'true')
+                else link.removeAttribute('aria-current')
+            }
+        }
+    },
+    { rootMargin: '-45% 0px -54%' }
+)
+document.querySelectorAll('main section[id]').forEach((section) => spy.observe(section))
+
 // ---------- The clock, and how full the mug is ----------
 
-const drink = $<SVGGElement>('[data-drink]')
+const mug = $('[data-mug]')
 const sipNote = $('[data-sip]')
+let mug3d: ReturnType<typeof import('./lib/mug').startMug> = null
 let level = 0.7
 let now: NagaNow | null = null
 
 function pour(to: number) {
     level = clamp(to)
-    drink?.style.setProperty('--y', `${drinkY(level)}px`)
+    mug3d?.pour(level)
 }
 
 function tick() {
@@ -84,25 +102,66 @@ function tick() {
 tick()
 setInterval(tick, 30_000)
 
-// ---------- Take a sip ----------
+// ---------- The mug ----------
+
+// Its code loads when the about section is close, and it only draws while it's on screen
+if (mug) {
+    let visible = false
+    const update = () => (visible && !document.hidden ? mug3d?.play() : mug3d?.pause())
+    new IntersectionObserver(([entry], near) => {
+        if (!entry.isIntersecting) return
+        near.disconnect()
+        import('./lib/mug').then(({ startMug }) => {
+            mug3d = startMug(mug.querySelector('canvas')!, mug, { animate: motionOK, theme: theme(), level })
+            if (!mug3d) return
+            new MutationObserver(() => mug3d?.theme(theme())).observe(root, { attributeFilter: ['data-theme'] })
+            // The margin skips the empty top of its canvas, which can peek in below the hero
+            new IntersectionObserver(
+                ([entry]) => {
+                    visible = entry.isIntersecting
+                    update()
+                },
+                { rootMargin: '-60px' }
+            ).observe(mug)
+            document.addEventListener('visibilitychange', update)
+        })
+    }, { rootMargin: '400px' }).observe(mug)
+}
 
 const SIPS = ['Sip.', 'Another sip.', 'Careful, it’s hot.', 'Mm.']
 let sips = 0
-$('[data-mug]')?.addEventListener('click', () => {
-    if (!sipNote) return
+mug?.addEventListener('click', () => {
+    if (!sipNote || mug3d?.wasDragged()) return
     if (level <= 0.05) {
         pour(0.92)
         sips = 0
         sipNote.textContent = 'Refilled.'
         return
     }
-    pour(level - 0.22)
+    level = clamp(level - 0.22)
+    mug3d?.sip(level)
     sipNote.textContent = level <= 0.05 ? 'Empty. Click again for a refill.' : SIPS[sips++ % SIPS.length]
 })
 
-// ---------- Pointer effects: glass glint, steam, magnet, card tilt ----------
+// ---------- The reel on the reelkit card ----------
 
-const mug = $('[data-mug]')
+// Plays once each time it scrolls into view, then rests on its last frame. Hovering the card replays it.
+if (motionOK) {
+    for (const video of document.querySelectorAll('video')) {
+        const replay = () => {
+            video.currentTime = 0
+            video.muted = true
+            video.play().catch(() => {}) // the browser may refuse, for example to save power; the poster stays
+        }
+        new IntersectionObserver(([entry]) => (entry.isIntersecting ? replay() : video.pause()), { threshold: 0.6 }).observe(video)
+        video.closest('article')?.addEventListener('pointerenter', (event) => {
+            if (event.pointerType === 'mouse' && video.ended) replay()
+        })
+    }
+}
+
+// ---------- Pointer effects: glass glint, magnet, card tilt, and the mug leaning ----------
+
 const magnets = [...document.querySelectorAll<HTMLElement>('[data-magnet]')]
 const pulled = new Map<HTMLElement, readonly [number, number]>()
 let litGlass: HTMLElement | null = null
@@ -148,8 +207,8 @@ function onPointer() {
 
     if (!motionOK) return
 
-    // The steam leans toward the pointer
-    if (mug && mugBox) mug.style.setProperty('--lean', String(clamp((x - (mugBox.left + mugBox.width / 2)) / 380, -1, 1)))
+    // The mug leans toward the pointer
+    if (mugBox) mug3d?.lean((x - (mugBox.left + mugBox.width / 2)) / 500, (y - (mugBox.top + mugBox.height / 2)) / 400)
 
     // Buttons that pull toward a nearby pointer
     magnets.forEach((el, i) => {
@@ -190,6 +249,7 @@ if (canHover) {
         tilted?.style.removeProperty('--rx')
         tilted?.style.removeProperty('--ry')
         tilted = null
+        mug3d?.lean(0, 0)
     })
 }
 

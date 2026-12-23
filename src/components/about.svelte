@@ -7,10 +7,9 @@
 </script>
 
 <section class="wrap section" id="about">
-    <p class="label"><span>01</span> / about</p>
     <div class="grid">
         <div class="story">
-            <h2>Hello from Naga City.</h2>
+            <h2><span class="num" aria-hidden="true">01</span>Hello from Naga City.</h2>
             {#each about as paragraph}
                 <p>{paragraph}</p>
             {/each}
@@ -23,6 +22,7 @@
         <aside>
             <div class="portrait">
                 <div class="halo" aria-hidden="true"></div>
+                <div class="oval" aria-hidden="true"></div>
                 <Mug />
             </div>
             <dl class="card glass">
@@ -84,23 +84,35 @@
     }
     aside {
         display: grid;
-        gap: var(--space-5);
+        gap: var(--space-6);
         justify-items: center;
     }
     .portrait {
         position: relative;
+        isolation: isolate;
         width: min(300px, 80%);
         aspect-ratio: 1 / 1.1;
+        /* The steam rises out of the top */
+        margin-top: var(--space-7);
+    }
+    .oval {
+        position: absolute;
+        inset: 0;
         border-radius: 50%;
-        display: grid;
-        place-items: center;
-        background: radial-gradient(circle at 50% 40%, var(--portrait-1), var(--portrait-2));
+        background: radial-gradient(circle at 50% 38%, var(--portrait-1), var(--portrait-2));
         box-shadow:
             0 0 0 1px var(--line),
             0 30px 80px -30px var(--accent);
-        :global(.holder) {
-            width: 78%;
-            translate: 0 -2%;
+        /* The mug's shadow */
+        &::after {
+            content: '';
+            position: absolute;
+            left: 21%;
+            right: 24%;
+            bottom: 12%;
+            height: 8%;
+            border-radius: 50%;
+            background: radial-gradient(closest-side, rgb(61 39 96 / 0.55), transparent);
         }
     }
     .halo {
@@ -165,6 +177,9 @@
         .grid {
             grid-template-columns: 1fr;
             gap: var(--space-7);
+        }
+        .portrait {
+            margin-top: var(--space-8);
         }
     }
 </style>

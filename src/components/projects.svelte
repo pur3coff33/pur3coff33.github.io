@@ -1,33 +1,45 @@
-<!-- 02 / things I made: one card per project, screenshots fanned out on top.
-     Hovering a card spreads the screenshots and tilts the card toward the pointer (effects.ts). -->
+<!-- 02 / things I made: one card per project, its screenshots on little 3D phones and screens.
+     Hovering a card lifts the devices and turns them toward the pointer (effects.ts sets --rx and --ry). -->
 <script lang="ts">
     import AppIcon from './app-icon.svelte'
     import type { Project } from '../lib/types'
 
     let { projects }: { projects: Project[] } = $props()
+
+    // Where each device stands: sideways, toward the viewer, and how far it's turned in degrees
+    const TRIO = [
+        [-104, -46, 34],
+        [0, 26, 0],
+        [104, -46, -34],
+    ]
+    const PAIR = [
+        [-34, -40, 14],
+        [112, 50, -20],
+    ]
 </script>
 
 <section class="wrap section" id="made">
-    <p class="label"><span>02</span> / things I made</p>
-    <h2 class="head">Things I made</h2>
+    <h2 class="head"><span class="num" aria-hidden="true">02</span>Things I made</h2>
 
     <div class="grid">
         {#each projects as project}
-            {@const mid = (project.shots.length - 1) / 2}
+            {@const places = project.shots.length === 3 ? TRIO : PAIR}
             <article class="card glass" data-tilt style:--c1={project.colors[0]} style:--c2={project.colors[1]}>
                 <div class="stage">
-                    {#each project.shots as shot, i}
-                        <img
-                            class:phone={shot.phone}
-                            src={shot.src}
-                            alt={shot.alt}
-                            loading="lazy"
-                            decoding="async"
-                            style:--o={i - mid}
-                            style:--a={Math.abs(i - mid)}
-                            style:z-index={10 - Math.abs(i - mid) * 2}
-                        />
-                    {/each}
+                    <span class="place">{project.place}</span>
+                    <div class="scene">
+                        {#each project.shots as shot, i}
+                            <div class="device {shot.shape}" style:--x={places[i][0]} style:--z={places[i][1]} style:--turn="{places[i][2]}deg">
+                                <!-- Four sheets behind the picture give it its thickness -->
+                                <i></i><i></i><i></i><i></i>
+                                {#if shot.video}
+                                    <video src={shot.video} poster={shot.src} aria-label={shot.alt} muted playsinline preload="none"></video>
+                                {:else}
+                                    <img src={shot.src} alt={shot.alt} loading="lazy" decoding="async" />
+                                {/if}
+                            </div>
+                        {/each}
+                    </div>
                 </div>
                 <div class="body">
                     <div class="title">
@@ -36,7 +48,6 @@
                             <h3>{project.name}</h3>
                             <p class="kind">{project.kind}</p>
                         </div>
-                        <span class="place">{project.place}</span>
                     </div>
                     <p class="story">{project.story}</p>
                     <div class="links">
@@ -61,6 +72,8 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: var(--space-5);
         perspective: 1400px;
+        --side: light-dark(#a9a2b5, #2b2633);
+        --side-edge: light-dark(#d9d4e0, #57505f);
     }
     .card {
         display: flex;
@@ -71,50 +84,93 @@
     }
     .stage {
         position: relative;
-        height: 250px;
-        /* The card itself can't clip (see .glass in app.css), so the stage rounds its own top corners */
-        overflow: hidden;
+        /* The devices are sized from the stage's width */
+        container-type: inline-size;
+        height: clamp(250px, 27vw, 310px);
         border-radius: calc(var(--radius-lg) - 1px) calc(var(--radius-lg) - 1px) 0 0;
         background:
-            radial-gradient(120% 90% at 50% 110%, color-mix(in oklab, var(--c1) 55%, transparent), transparent 70%),
-            linear-gradient(160deg, color-mix(in oklab, var(--c2) 22%, var(--stage)), var(--stage));
+            radial-gradient(75% 60% at 50% 100%, color-mix(in oklab, var(--c1) 60%, transparent), transparent 72%),
+            linear-gradient(160deg, color-mix(in oklab, var(--c2) 24%, var(--stage)), var(--stage));
         border-bottom: 1px solid var(--line);
     }
-    img {
+    .scene {
+        --u: min(100cqw / 410, 1.1px);
+        position: absolute;
+        inset: 0;
+        perspective: calc(820 * var(--u));
+        perspective-origin: 50% 38%;
+    }
+    .device {
+        --w: 104;
+        --h: 219;
+        --round: 15;
         position: absolute;
         left: 50%;
-        bottom: -18px;
-        width: 260px;
-        aspect-ratio: 16 / 10;
-        object-fit: cover;
-        object-position: top;
-        border-radius: 10px;
-        background: var(--bg);
-        box-shadow:
-            0 0 0 1px rgb(0 0 0 / 0.08),
-            0 18px 40px -16px rgb(0 0 0 / 0.55);
-        transform: translateX(calc(-50% + var(--o) * var(--spread, 70px))) translateY(calc(var(--a) * 14px)) rotate(calc(var(--o) * var(--turn, 4deg)));
-        transition:
-            transform 0.6s var(--spring),
-            translate 0.6s var(--spring);
-        &.phone {
-            width: 104px;
-            aspect-ratio: 9 / 19;
-            border-radius: 16px;
-            bottom: -26px;
+        top: 50%;
+        width: calc(var(--w) * var(--u));
+        height: calc(var(--h) * var(--u));
+        margin: calc(var(--h) * var(--u) / -2 + 12px) 0 0 calc(var(--w) * var(--u) / -2);
+        transform-style: preserve-3d;
+        transform: translate3d(calc(var(--x) * var(--u)), 0, calc(var(--z) * var(--u))) rotateX(calc(4deg + var(--rx, 0deg) * 5)) rotateY(calc(var(--turn) + var(--ry, 0deg) * 5));
+        transition: transform 0.7s var(--spring);
+        &.reel {
+            --w: 110;
+            --h: 196;
+        }
+        &.screen {
+            --w: 252;
+            --h: 158;
+            --round: 9;
+        }
+        /* The phone next to a screen */
+        .screen + & {
+            --w: 92;
+            --h: 194;
+            --round: 13;
+        }
+        > * {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: calc(var(--round) * var(--u));
+        }
+        i {
+            background: var(--side);
+            transform: translateZ(-6px);
+            &:nth-child(2) {
+                transform: translateZ(-4px);
+            }
+            &:nth-child(3) {
+                transform: translateZ(-2px);
+            }
+            /* The back, and the shadow it throws */
+            &:nth-child(4) {
+                background: var(--side-edge);
+                transform: translateZ(-8px);
+                box-shadow: 0 26px 34px -8px light-dark(rgb(60 40 80 / 0.34), rgb(0 0 0 / 0.7));
+            }
         }
     }
-    .card:hover img {
-        --spread: 104px;
-        --turn: 7deg;
-        translate: 0 -10px;
+    img,
+    video {
+        object-fit: cover;
+        object-position: top;
+        background: var(--bg);
+        box-shadow: 0 0 0 calc(2 * var(--u)) #17131d;
+    }
+    @media (hover: hover) {
+        .card:hover .device {
+            transform: translate3d(calc(var(--x) * 1.1 * var(--u)), -10px, calc((var(--z) + 34) * var(--u))) rotateX(calc(2deg + var(--rx, 0deg) * 5))
+                rotateY(calc(var(--turn) * 0.55 + var(--ry, 0deg) * 5));
+        }
     }
     .body {
-        display: grid;
+        display: flex;
+        flex-direction: column;
         gap: var(--space-4);
-        padding: var(--space-5) var(--space-5) var(--space-5);
+        padding: var(--space-5);
         flex: 1;
-        align-content: start;
     }
     .title {
         display: flex;
@@ -145,15 +201,16 @@
         color: var(--ink-3);
     }
     .place {
-        margin-left: auto;
-        align-self: start;
-        padding: 3px 10px;
+        position: absolute;
+        z-index: 1;
+        top: var(--space-4);
+        left: var(--space-4);
+        padding: 3px 11px;
         border-radius: 99px;
-        font-family: var(--mono);
         font-size: var(--text-xs);
+        font-weight: 500;
         color: var(--ink-2);
-        border: 1px solid var(--line);
-        white-space: nowrap;
+        background: color-mix(in srgb, var(--bg) 75%, transparent);
     }
     .story {
         color: var(--ink-2);
@@ -194,10 +251,10 @@
 
     @media (max-width: 760px) {
         .grid {
-            grid-template-columns: 1fr;
+            grid-template-columns: minmax(0, 1fr);
         }
         .stage {
-            height: 220px;
+            height: clamp(250px, 60vw, 310px);
         }
     }
 </style>

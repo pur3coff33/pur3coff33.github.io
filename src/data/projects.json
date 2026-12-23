@@ -14,17 +14,17 @@
             {
                 "src": "/images/projects/kopit-add.avif",
                 "alt": "Adding an expense on the keypad",
-                "phone": true
+                "shape": "phone"
             },
             {
                 "src": "/images/projects/kopit-garden.avif",
                 "alt": "The garden screen with the month's total and today's goals",
-                "phone": true
+                "shape": "phone"
             },
             {
                 "src": "/images/projects/kopit-wrapped.avif",
                 "alt": "A monthly recap card",
-                "phone": true
+                "shape": "phone"
             }
         ],
         "links": [
@@ -47,9 +47,20 @@
         ],
         "shots": [
             {
-                "src": "/images/projects/reelkit-fixtman.avif",
-                "alt": "A frame from a FixTman promo reel made with reelkit",
-                "phone": true
+                "src": "/images/projects/reelkit-tv.avif",
+                "alt": "A frame from a FixTman reel: a TV still in its box after 214 days",
+                "shape": "reel"
+            },
+            {
+                "src": "/images/projects/reelkit-end.avif",
+                "video": "/images/projects/reelkit-fixtman.mp4",
+                "alt": "A FixTman promo reel made with reelkit",
+                "shape": "reel"
+            },
+            {
+                "src": "/images/projects/reelkit-bed.avif",
+                "alt": "A frame from the same reel: a bed frame still flat-packed after 365 days",
+                "shape": "reel"
             }
         ],
         "links": [
@@ -74,12 +85,12 @@
             {
                 "src": "/images/projects/karaoke-host.avif",
                 "alt": "The TV screen: the song with lyrics, a QR code to join, and the queue",
-                "phone": false
+                "shape": "screen"
             },
             {
                 "src": "/images/projects/karaoke-guest.avif",
                 "alt": "A guest's phone with an Add a song box and their place in the queue",
-                "phone": true
+                "shape": "phone"
             }
         ],
         "links": [
@@ -106,19 +117,14 @@
         ],
         "shots": [
             {
-                "src": "/images/projects/fixtman-tv.avif",
-                "alt": "A FixTman service page for TV mounting, with a ZIP code box to start booking",
-                "phone": false
-            },
-            {
                 "src": "/images/projects/fixtman-home.avif",
                 "alt": "The FixTman home page: a living room with tappable service spots, and a ZIP code and service search",
-                "phone": false
+                "shape": "screen"
             },
             {
                 "src": "/images/projects/fixtman-phone.avif",
                 "alt": "The FixTman home page on a phone",
-                "phone": true
+                "shape": "phone"
             }
         ],
         "links": [

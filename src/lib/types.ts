@@ -1,8 +1,10 @@
 export interface Shot {
     src: string
     alt: string
-    /** Tall phone screenshot, shown narrower than a desktop one */
-    phone: boolean
+    /** The device it's shown on. A reel is a phone cut to the video's 9:16. */
+    shape: 'phone' | 'reel' | 'screen'
+    /** Plays in place of the picture, which is then its poster and should match the last frame */
+    video?: string
 }
 
 export interface Link {
@@ -22,6 +24,7 @@ export interface Project {
     icon: IconName
     /** The two colours of the icon and of the card's backdrop */
     colors: [string, string]
+    /** Three phones, or a screen and then a phone */
     shots: Shot[]
     links: Link[]
 }

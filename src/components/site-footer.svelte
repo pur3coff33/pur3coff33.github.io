@@ -12,7 +12,6 @@
 </script>
 
 <footer class="wrap section" id="contact">
-    <p class="label"><span>04</span> / say hi</p>
     <div class="card glass">
         <div class="glows" aria-hidden="true">
             <div class="glow a"></div>
@@ -143,6 +142,12 @@
         color: var(--ink-3);
     }
 
+    /* Room for the bar of section links at the bottom (site-nav.svelte) */
+    @media (max-width: 760px) {
+        footer {
+            padding-bottom: calc(var(--space-8) + var(--space-5) + env(safe-area-inset-bottom, 0px));
+        }
+    }
     @media (max-width: 560px) {
         .card {
             padding: var(--space-6) var(--space-5);

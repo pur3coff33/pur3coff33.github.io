@@ -15,7 +15,7 @@
     const jobs = jobData as Job[]
 </script>
 
-<SiteNav name={profile.short} cv={profile.cv} github={profile.github} />
+<SiteNav name={profile.short} email={profile.email} cv={profile.cv} github={profile.github} />
 
 <main>
     <Hero name={profile.short} role={profile.role} tagline={profile.tagline} cv={profile.cv} />

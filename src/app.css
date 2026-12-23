@@ -1,12 +1,5 @@
 @import url('./reset.css');
 
-/* The name in the menu bar. Only the letters of "Jon Maravilla" are in the file. */
-@font-face {
-    font-family: 'Great Vibes';
-    src: url('/fonts/great-vibes-name.woff2') format('woff2');
-    font-display: swap;
-}
-
 /* Each color is light-dark(light, dark). Unless the visitor picks a theme, index.html
    sets data-theme from the time in Naga City (dark while Jon works).
    The palette is ube and mango: five base colours, and everything else is mixed from them. */
@@ -14,7 +7,7 @@
     --paper: #fbf9fc;
     --night: #110d17;
     --tint: #6b4a99;
-    --accent-l: #a86400;
+    --accent-l: #a46100;
     --accent-d: #f7b844;
     --on-accent-l: #fff;
     --on-accent-d: #241703;
@@ -24,7 +17,7 @@
     --bg: light-dark(var(--paper), var(--night));
     --ink: light-dark(color-mix(in oklab, var(--night) 92%, var(--tint)), color-mix(in oklab, var(--paper) 94%, var(--tint)));
     --ink-2: light-dark(color-mix(in oklab, var(--night) 68%, var(--paper)), color-mix(in oklab, var(--paper) 72%, var(--night)));
-    --ink-3: light-dark(color-mix(in oklab, var(--night) 50%, var(--paper)), color-mix(in oklab, var(--paper) 50%, var(--night)));
+    --ink-3: light-dark(color-mix(in oklab, var(--night) 60%, var(--paper)), color-mix(in oklab, var(--paper) 60%, var(--night)));
     --line: light-dark(rgb(30 20 20 / 0.09), rgb(255 255 255 / 0.09));
     --hover: light-dark(rgb(30 20 20 / 0.035), rgb(255 255 255 / 0.035));
     --accent: light-dark(var(--accent-l), var(--accent-d));
@@ -32,7 +25,6 @@
     --ok: light-dark(#2f8a52, #6fd49a);
     /* What's in the mug (an ube latte), also the Email button's fill and the cup rings */
     --drink: #6b4a99;
-    --drink-deep: #3d2760;
     --foam: #c9b0e6;
     --glow-2: var(--tint);
     --stage: light-dark(color-mix(in oklab, var(--tint) 10%, var(--paper)), color-mix(in oklab, var(--tint) 12%, var(--night)));
@@ -43,7 +35,6 @@
     /* Over the swirl in the hero */
     --hero-ink: light-dark(color-mix(in oklab, var(--night) 88%, var(--tint)), color-mix(in oklab, var(--paper) 96%, var(--tint)));
     --hero-ink-2: color-mix(in srgb, var(--hero-ink) 78%, transparent);
-    --hero-line: color-mix(in srgb, var(--hero-ink) 26%, transparent);
     --hero-chip: light-dark(rgb(255 255 255 / 0.45), rgb(0 0 0 / 0.28));
     --hero-shade: color-mix(in srgb, var(--bg) 60%, transparent);
     /* The canvas's fallback when there's no WebGL */
@@ -175,23 +166,12 @@ button {
 .section h2 {
     font-size: var(--text-2xl);
 }
-.label {
-    display: flex;
-    align-items: center;
-    gap: var(--space-2);
-    margin-bottom: var(--space-4);
-    font-family: var(--mono);
-    font-size: var(--text-xs);
-    color: var(--ink-3);
-    &::before {
-        content: '';
-        width: 28px;
-        height: 1px;
-        background: var(--accent);
-    }
-    span {
-        color: var(--accent);
-    }
+.num {
+    display: block;
+    margin-bottom: var(--space-3);
+    font-size: var(--text-md);
+    letter-spacing: 0;
+    color: var(--accent);
 }
 
 /* Glass. effects.ts sets --gx/--gy to where the pointer is, so the surface lights
@@ -296,7 +276,6 @@ button {
         transform: scale(1) rotate(var(--turn));
     }
 }
-
 
 @media (max-width: 640px) {
     .wrap {

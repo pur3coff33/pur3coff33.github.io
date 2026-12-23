@@ -54,7 +54,7 @@ function prerender(): Plugin {
                         .replace('<div id="app"></div>', () => `<div id="app">${body}</div>`)
                         .replace('</head>', () => `<style>${css.code.trim()}</style></head>`)
 
-                    return await minify(page, {
+                    return await minify(shortenTokens(page, app), {
                         collapseWhitespace: true,
                         minifyJS: true,
                         removeAttributeQuotes: true,
@@ -82,6 +82,14 @@ function inlineConstants(css: string): string {
             if (!value) throw new Error(`Unknown token ${name}`)
             return value
         })
+}
+
+// The colour tokens at the top of app.css get one or two characters each instead of their names.
+// Capitals and digits, so they can't clash with short names the components use, like --x.
+function shortenTokens(page: string, app: string): string {
+    const names = [...app.matchAll(/^ {4}(--[\w-]+):/gm)].map(([, name]) => name)
+    const short = new Map(names.filter((name) => page.includes(name)).map((name, i) => [name, `--${i.toString(36).toUpperCase()}`]))
+    return page.replace(/--[\w-]+/g, (name) => short.get(name) ?? name)
 }
 
 // The theme script in index.html runs before anything loads, so it can't import the
@@ -122,8 +130,8 @@ function minifyGlsl(): Plugin {
     }
 }
 
-// Everything in dist, media and CV included, should stay under 115 kB.
-function sizeBudget(limit = 115_000): Plugin {
+// Everything in dist, media and CV included, should stay under 140 kB.
+function sizeBudget(limit = 140_000): Plugin {
     return {
         name: 'size-budget',
         apply: 'build',
@@ -143,4 +151,6 @@ function sizeBudget(limit = 115_000): Plugin {
 // https://vite.dev/config/
 export default defineConfig({
     plugins: [svelte(), nagaHours(), minifyGlsl(), prerender(), sizeBudget()],
+    // The mug is the only code loaded later, and it has nothing to preload
+    build: { modulePreload: false },
 })
